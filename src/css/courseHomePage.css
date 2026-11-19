@@ -5,9 +5,57 @@
  * Blog: https://arthals.ink
  */
 
-/* 固定 body 作为 relative */
+/* AF Calendar 的首页配色，沿用 PKU Art 的主题切换。 */
+:root:has(.containerPortal) {
+    --c-background: #edf2f9;
+    --c-sidebar: #e4ecf6;
+    --c-navbar: #f7faff;
+    --c-card: #f8fbff;
+    --c-border: #ccd8e9;
+    --c-hover: #e7effa;
+    --c-title: #101827;
+    --c-text: #50627b;
+    --c-accent: #315eaa;
+    --af-focus: #315eaa;
+    --af-course-tint: 11%;
+    --af-course-blue: #527bb9;
+    --af-course-violet: #8063af;
+    --af-course-mint: #2a8571;
+    --af-course-rose: #ac526c;
+    --af-course-amber: #976033;
+    --af-course-slate: #546f97;
+    --af-glow: #dce7f9;
+}
+
+:root.pku-art-dark:has(.containerPortal) {
+    --c-background: #101c30;
+    --c-sidebar: #0c1524;
+    --c-navbar: #0c1524;
+    --c-card: #182437;
+    --c-border: #3b4557;
+    --c-hover: #243042;
+    --c-title: #f3f6fc;
+    --c-text: #a6acb7;
+    --c-accent: #80a9e9;
+    --af-focus: #769ee7;
+    --af-course-tint: 10%;
+    --af-course-blue: #80a9e9;
+    --af-course-violet: #b7a2d8;
+    --af-course-mint: #7cc7ae;
+    --af-course-rose: #e28b9b;
+    --af-course-amber: #f2be78;
+    --af-course-slate: #9aacc6;
+    --af-glow: #202f4a;
+}
+
 body {
     position: relative;
+}
+
+body:has(.containerPortal) {
+    min-width: 0;
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
 /* 隐藏不需要的模块 */
@@ -52,7 +100,7 @@ body {
     right: 0 !important;
     border-radius: 3px;
     background-color: var(--c-accent);
-    color: #fff;
+    color: var(--c-navbar);
 }
 
 /* 退出按键 */
@@ -82,6 +130,7 @@ body {
 /* 重置导航栏布局 */
 #globalNavPageNavArea {
     position: fixed;
+    inset: 0 0 auto;
     width: 100%;
     z-index: 30;
 }
@@ -107,7 +156,7 @@ body {
     background-image: var(--i-logo);
     background-repeat: no-repeat;
     background-size: auto 30px;
-    background-position: 2em center;
+    background-position: 26px center;
     border-bottom: 1px solid var(--c-border);
 }
 
@@ -118,43 +167,27 @@ body {
 
 .global-nav-bar-wrap {
     position: fixed;
-    /* left: 90vw; */
-    right: 50px;
+    inset: 0 clamp(12px, 3vw, 48px) auto auto;
     display: flex;
-    /* height: fit-content; */
-    justify-content: flex-end;
+    gap: 8px;
     flex-direction: row-reverse;
-    background-color: var(--c-navbar);
-    width: 100px;
+    align-items: center;
+    width: max-content;
     height: 60px;
-    box-sizing: border-box;
-    /* margin-right: 10px; */
-    /* transform: translateX(calc(90vw - 120px)); */
     margin: 0;
     padding: 0;
-    border-bottom: 1px solid var(--c-border);
+    border: 0;
+    background: transparent;
 }
 
 .global-nav-bar {
-    /* margin: 30px 5px; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin: 0;
     float: none;
-    height: 60px;
-    display: flex;
-    /* display: inline-block; */
-    /* background-color: var(--c-navbar); */
-    flex-direction: row-reverse;
-    justify-content: center;
-    align-items: center;
+    height: 100%;
 }
-
-.global-nav-bar:not(:first-child) {
-    margin: 0 5px;
-}
-
-/* .nav-link {
-	transform: translateY(-50%);
-} */
 
 .topTabs .tabWrapper-right {
     height: fit-content;
@@ -166,250 +199,349 @@ body {
     padding: 0 !important;
 }
 
-/* 内容部分调整 */
-#globalNavPageContentArea,
-.locationPane,
-.contentPaneWide,
-#content,
-#content > div,
-#content > div > div,
-#content > div > div > div,
-#content > div > div > div > div {
-    /* height: 100% !important; */
-    /* min-height: (fit-content, 100vh); */
-    height: fit-content;
-    min-height: 100vh;
-    padding: 0;
+/* 沿用门户的工具、课程和动态三列。 */
+#globalNavPageContentArea {
+    padding-top: 60px;
 }
 
-.container {
+#globalNavPageContentArea :is(.locationPane, .contentPaneWide, #content, .container) {
+    min-width: 0;
     margin: 0;
     padding: 0;
-    border: none;
-    height: fit-content;
-    /* overflow: scroll; */
-    /* overflow: hidden; */
+    border: 0;
 }
 
 .containerPortal {
-    display: flex;
-    flex-direction: row;
-    /* height: 80vh; */
-    /* overflow: scroll; */
+    --af-rail-width: clamp(160px, 16vw, 216px);
+    --af-gutter: clamp(16px, 2.8vw, 44px);
+    display: grid;
+    grid-template-columns: var(--af-rail-width) minmax(0, 1.85fr) minmax(0, 1fr);
+    gap: clamp(14px, 1.7vw, 26px);
+    box-sizing: border-box;
+    min-height: calc(100vh - 60px);
+    padding-right: var(--af-gutter);
+    background:
+        radial-gradient(ellipse 60% 28rem at 66% 0, var(--af-glow), transparent),
+        var(--c-background);
 }
 
-/* 位置导航栏 */
-/* 这玩意只在首页有，暂时先屏蔽了 */
-/* woc还是个状态保留的 */
-/* TODO：搞清楚这玩意是干什么的 */
-.locationPane .paneTabs {
-    position: absolute;
+.locationPane .paneTabs,
+.clearfix::after,
+.clearfixParent > div::after,
+.clearfixParent > li::after {
     display: none;
 }
 
-/* 第一栏成导航栏 */
-#column0 {
-    /* height: 200%; */
-    /* margin-bottom: 1000px; */
-    /* padding-bottom: 1000px; */
-    margin: 0;
-    margin-top: 60px;
-    background-color: var(--c-sidebar);
-    border-right: 1px solid var(--c-border);
-    width: min(25%, 300px) !important;
-    position: fixed;
-    height: 100%;
+.containerPortal > :is(#column0, #column1, #column2) {
+    float: none;
+    width: auto !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 30px 0 36px;
 }
 
-#column0:after {
+.containerPortal > #column0 {
+    display: flex;
+    flex-direction: column;
+    padding-inline: 16px;
+    background: var(--c-sidebar);
+    border-inline-end: 1px solid var(--c-border);
+}
+
+#column0::after {
     content: 'PKU Art @ Arthals';
-    display: block;
-    background-color: var(--c-sidebar);
-    position: absolute;
-    bottom: 80px;
-    left: 50%;
-    transform: translateX(-50%);
+    margin-top: auto;
+    padding: 32px 12px 0;
     color: var(--c-text);
-    height: 20px;
-    z-index: 99999;
-    opacity: 0.3;
-    visibility: visible !important;
-}
-
-html #global-nav-bar-wrap {
-    /* display: none !important; */
-    display: flex;
-    justify-content: flex-end;
-}
-
-/* fuck！找了两个小时，哪个**写的底部空白伪类！！ */
-.clearfix:after,
-.clearfixParent > div:after,
-.clearfixParent > li:after {
-    display: none;
-}
-
-/* 左侧侧栏样式 */
-.portlet {
-    padding: 1em;
-    background-color: var(--c-sidebar);
-}
-
-#column0 > div:first-child h2 {
-    background-color: var(--c-sidebar);
-    font-size: 14pt;
-    color: var(--c-title);
-}
-
-#column0 > div:first-child {
-    border: none;
-}
-
-#column0 > div:first-child h2:after {
-    z-index: 1;
-    content: '';
-    color: transparent;
-    visibility: visible;
-    display: block;
-    height: 10px;
-    position: relative;
-    top: 5px;
-    width: 60px;
-    border-radius: 50px;
-    background-color: var(--c-accent);
-}
-
-#column0 > div:first-child div.collapsible {
-    border: none;
-}
-
-.portlet .portletList li {
-    border-top: none;
-}
-
-/* 左侧工具栏项目样式、交互 */
-.portlet .portletList-img > li {
-    border: none;
-}
-
-.portlet .portletList li a {
-    position: relative;
-    color: var(--c-text);
-    font-size: 11pt;
-}
-
-.portlet .portletList li a:hover {
-    color: var(--red-5);
-}
-
-.portlet .portletList li a:after {
-    content: '';
-    color: transparent;
-    visibility: visible !important;
-    position: absolute;
-    border-bottom: 2px solid var(--red-5);
-    border-radius: 2px;
-    bottom: -2px;
-    /*向左偏移隐藏*/
-    left: 100%;
-    width: 0;
-    -webkit-transition: width 350ms, left 350ms;
-    -moz-transition: width 350ms, left 350ms;
-    transition: width 350ms, left 350ms;
-}
-
-.portlet .portletList li a:hover:after {
-    visibility: visible !important;
-    left: 0;
-    width: 100%;
-    -webkit-transition: width 350ms;
-    -moz-transition: width 350ms;
-    transition: width 350ms;
+    font-size: 11px;
 }
 
 #column0 > div:not(:first-child) {
     display: none;
 }
 
-/* 浮现动画 */
-#column0 {
-    -webkit-animation: fadeInLeftStablePixel 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-    animation: fadeInLeftStablePixel 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+.containerPortal > #column1 {
+    margin-inline-start: clamp(0px, 1vw, 16px) !important;
 }
 
-#column1,
-#column2 {
-    -webkit-animation: fadeInUpStablePixel 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-    animation: fadeInUpStablePixel 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+#global-nav-bar-wrap {
+    display: flex;
+    justify-content: flex-end;
 }
 
-/* 右侧卡片样式 */
-
-#column1 {
-    margin-left: calc(min(25%, 300px) + 1rem) !important;
-}
-
-#column1,
-#column2 {
-    margin-top: 60px;
-    margin-left: 1em;
-    height: fit-content;
-}
-
-#column1 .portlet,
-#column2 .portlet {
+.containerPortal .portlet {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 20px;
+    margin: 0 0 16px;
     border: 1px solid var(--c-border);
-    border-radius: 5px;
-    background-color: var(--c-card);
-    margin-top: 1em;
+    border-radius: 9px;
+    background: var(--c-card);
+    color: var(--c-text);
+    overflow-wrap: anywhere;
 }
 
-/* 卡片标题 */
-.portlet h2 {
-    font-size: 14pt;
-    background-color: transparent;
+#column0 > .portlet {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.containerPortal .portlet h2 {
+    margin: 0 0 14px;
+    padding: 0;
+    border: 0;
+    background: transparent;
     color: var(--c-title);
-    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
 }
 
-/* 课程链接样式、交互 */
-.containerPortal > div:not(:first-child) .portlet .portletList-img > li {
-    padding: 7px 10px !important;
-    border-radius: 5px;
-    margin-bottom: 0.25em;
-    position: relative;
+#column0 .portlet h2 {
+    margin: 0 0 10px;
+    padding-inline: 12px;
+    color: var(--c-text);
+    font-size: 13px;
 }
 
-.collapsible {
-    border-top: none;
+#column1 > .portlet:first-child {
+    padding: clamp(16px, 2vw, 26px);
 }
 
-.containerPortal > div:not(:first-child) .portlet .portletList-img > li:hover {
-    background-color: var(--c-hover);
+#column1 > .portlet:first-child h2 {
+    color: var(--c-title);
+    font-size: 23px;
+    letter-spacing: -0.02em;
 }
 
-.containerPortal > div:not(:first-child) .portlet .portletList-img > li > a {
-    display: block;
-    color: var(--c-subtitle);
-    font-size: 11pt;
+.containerPortal .portlet :is(.collapsible, .portletList li, .portletList-img li) {
+    border: 0;
 }
 
-.containerPortal > div:not(:first-child) .portlet .portletList-img > li > a:hover {
-    color: var(--blue-5);
+.containerPortal .portlet .collapsible {
+    padding: 0;
 }
 
-/* 其余卡片内容 */
-/* 空元素区居左显示 */
-.portlet .noItems {
+#column0 .portlet .portletList {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+#column0 .portlet .portletList li {
+    padding: 0;
+    margin: 2px 0;
+}
+
+#column0 .portlet .portletList a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 37px;
+    padding: 6px 12px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    color: var(--c-title);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+#column0 .portlet .portletList a:hover {
+    background: var(--c-hover);
+}
+
+.containerPortal .portlet :is(.courseListing, .portletList-img) {
+    margin: 10px 0 0;
+}
+
+#column1 :is(.courseListing, .portletList-img):has(> li > a) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+}
+
+#column1 :is(.courseListing, .portletList-img) > li:has(> a) {
+    --af-course-color: var(--af-course-blue);
+    min-width: 0;
+    margin: 0;
+    padding: 0 !important;
+    background: none;
+}
+
+#column1 :is(.courseListing, .portletList-img) > li:nth-child(6n + 2) {
+    --af-course-color: var(--af-course-violet);
+}
+
+#column1 :is(.courseListing, .portletList-img) > li:nth-child(6n + 3) {
+    --af-course-color: var(--af-course-mint);
+}
+
+#column1 :is(.courseListing, .portletList-img) > li:nth-child(6n + 4) {
+    --af-course-color: var(--af-course-rose);
+}
+
+#column1 :is(.courseListing, .portletList-img) > li:nth-child(6n + 5) {
+    --af-course-color: var(--af-course-amber);
+}
+
+#column1 :is(.courseListing, .portletList-img) > li:nth-child(6n + 6) {
+    --af-course-color: var(--af-course-slate);
+}
+
+#column1 :is(.courseListing, .portletList-img) > li > a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: var(--c-title);
+    font-size: 13px;
+    line-height: 1.45;
+    text-decoration: none;
+}
+
+#column1 > .portlet:first-child :is(.courseListing, .portletList-img) > li > a {
+    height: 100%;
+    min-height: 61px;
+    border-color: color-mix(in srgb, var(--af-course-color) 27%, var(--c-border));
+    background: color-mix(in srgb, var(--af-course-color) var(--af-course-tint), var(--c-card));
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#column1 :is(.courseListing, .portletList-img) > li > a::before {
+    content: '';
+    flex: 0 0 8px;
+    height: 7px;
+    background: var(--af-course-color);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+#column1 :is(.courseListing, .portletList-img) > li > a::after {
+    content: '';
+    flex: 0 0 6px;
+    height: 6px;
+    margin-inline-start: auto;
+    border: solid var(--c-text);
+    border-width: 1px 1px 0 0;
+    transform: rotate(45deg);
+}
+
+#column1 .portlet :is(.courseListing, .portletList-img) > li > a:hover {
+    border-color: var(--af-course-color);
+    background: var(--c-hover);
+}
+
+#column2 .portlet .portletList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#column2 .portlet .portletList > li + li {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--c-border);
+}
+
+#column2 .portlet .moreLink {
+    margin: 14px 0 0;
+    text-align: end;
+}
+
+#column2 .portlet .moreLink a {
+    color: var(--c-accent);
+}
+
+#column2 .portlet :is(h3, a) {
+    color: var(--c-title);
+}
+
+#column2 .portlet a:hover {
+    color: var(--c-accent);
+    text-decoration: underline;
+}
+
+.containerPortal .noItems {
     text-align: left;
 }
 
-#column2 .collapsible div,
-#column2 .collapsible h3,
-#column2 .collapsible a,
-.portlet h3 {
-    font-style: normal;
-    color: var(--c-text);
+:root:has(.containerPortal) :is(a, button, input, select):focus-visible {
+    outline: 2px solid var(--af-focus) !important;
+    outline-offset: 2px;
+}
+
+@media (max-width: 1050px) {
+    .containerPortal {
+        grid-template-columns: var(--af-rail-width) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+    }
+
+    .containerPortal > #column0 {
+        grid-row: 1 / 3;
+    }
+
+    .containerPortal > #column1 {
+        margin-inline-start: 0 !important;
+        padding-bottom: 0;
+    }
+
+    .containerPortal > #column2 {
+        padding-top: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .containerPortal {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        padding-inline: 12px;
+        gap: 0;
+    }
+
+    .containerPortal > #column0 {
+        grid-row: auto;
+        margin-inline: -12px !important;
+        padding: 12px;
+        border: 0;
+        border-bottom: 1px solid var(--c-border);
+    }
+
+    #column0::after {
+        display: none;
+    }
+
+    #column0 .portlet,
+    #column0 .portlet h2 {
+        margin-bottom: 0;
+    }
+
+    #column0 .portlet .portletList {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 4px;
+    }
+
+    .containerPortal > #column1 {
+        padding-top: 16px;
+    }
+
+    .containerPortal .portlet {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 420px) {
+    #column1 :is(.courseListing, .portletList-img):has(> li > a) {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 /* 个人导航面板 */
