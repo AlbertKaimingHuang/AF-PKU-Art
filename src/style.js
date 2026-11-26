@@ -1,3 +1,6 @@
+import afCalendarThemeStyles from './css/afCalendarTheme.css?inline';
+import afCalendarCourseStyles from './css/afCalendarCourse.css?inline';
+import courseSidebarStyles from './css/courseSidebar.css?inline';
 import mainStyles from './css/main.css?inline';
 import arcoPaletteStyles from './css/arco-palette.css?inline';
 import iaaaOAuthPageStyles from './css/iaaaOAuthPage.css?inline';
@@ -349,6 +352,24 @@ const styleRules = [
         excludePatterns: [/^\S*goNested\.do\S*$/, /^\S*courseQuery\S*$/, /^\S*getCourseDetail\.do\S*$/],
         styleContent: electiveSupplementStyles,
         fileName: 'electiveSupplement.css',
+    },
+    {
+        patterns: [/^https:\/\/course\.pku\.edu\.cn\/webapps(?:[/?#]|$)/],
+        excludePatterns: [],
+        styleContent: afCalendarThemeStyles,
+        fileName: 'afCalendarTheme.css',
+    },
+    {
+        patterns: [/^https:\/\/course\.pku\.edu\.cn\/webapps\//],
+        excludePatterns: [],
+        styleContent: afCalendarCourseStyles,
+        fileName: 'afCalendarCourse.css',
+    },
+    {
+        patterns: [/^https:\/\/course\.pku\.edu\.cn\/webapps\//],
+        excludePatterns: [],
+        styleContent: courseSidebarStyles,
+        fileName: 'courseSidebar.css',
     },
 ];
 

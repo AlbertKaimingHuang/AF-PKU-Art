@@ -1,0 +1,205 @@
+:root.af-pkuart-course {
+    --af-sidebar-width: clamp(168px, 17vw, 232px);
+    --af-course-accent: var(--af-course-color, var(--c-accent));
+    --af-course-ink: color-mix(in srgb, var(--af-course-accent) 36%, var(--c-title));
+    --af-course-surface: color-mix(in srgb, var(--af-course-accent) 13%, var(--c-card));
+    --af-course-border: color-mix(in srgb, var(--af-course-accent) 35%, var(--c-border));
+}
+
+.af-pkuart-course body {
+    margin: 0;
+    color: var(--c-text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.af-pkuart-course #globalNavPageNavArea {
+    inset: 0 0 auto;
+}
+
+.af-pkuart-course body .global-nav-bar-wrap {
+    inset: 0 clamp(12px, 3vw, 48px) auto auto;
+    width: max-content;
+    border: none;
+    background: transparent;
+}
+
+.af-pkuart-course:has(#courseMenuPalette_contents) :is(#navigationPane, .locationPane nav.navigationPane) {
+    top: 60px;
+    width: var(--af-sidebar-width) !important;
+    height: calc(100vh - 60px);
+    margin-top: 0;
+    overflow-y: auto;
+}
+
+.af-pkuart-course:has(#courseMenuPalette_contents) #contentPanel {
+    min-width: 0;
+    margin-inline-start: var(--af-sidebar-width) !important;
+    animation: none;
+}
+
+.af-pkuart-course:has(#courseMenuPalette_contents) #breadcrumbs {
+    width: calc(100% - var(--af-sidebar-width));
+    height: auto;
+    min-height: 76px;
+    box-sizing: border-box;
+    align-items: center;
+    margin-bottom: 0;
+    background: radial-gradient(ellipse at top, var(--af-glow), transparent);
+}
+
+.af-pkuart-course:has(#courseMenuPalette_contents) #globalNavPageContentArea:has(#breadcrumbs) {
+    padding-top: 60px;
+}
+
+.af-pkuart-course:has(#courseMenuPalette_contents) #globalNavPageContentArea :is(#breadcrumbs, #contentPanel) {
+    margin-top: 0;
+}
+
+.af-pkuart-course:has(#courseMenuPalette_contents) #globalNavPageContentArea:has(#breadcrumbs) #contentPanel {
+    clear: both;
+}
+
+.af-pkuart-course #breadcrumbs .coursePath {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+.af-pkuart-course #breadcrumbs span {
+    animation: none;
+}
+
+.af-pkuart-course #breadcrumbs .af-course-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border: 1px solid var(--af-course-border);
+    border-radius: 5px;
+    background: var(--af-course-surface);
+    color: var(--af-course-ink);
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.af-course-badge::before {
+    content: '';
+    width: 8px;
+    height: 7px;
+    background: var(--af-course-color);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.af-pkuart-course #courseMenuPalette_paletteTitleHeading h3 {
+    border-inline-start-color: var(--af-course-accent);
+}
+
+.af-pkuart-course #menuWrap {
+    border-inline-end: 1px solid var(--c-border);
+}
+
+.af-pkuart-course #menuWrap a.af-pkuart-course-menu-priority {
+    margin: 4px 8px;
+    padding-inline: 10px;
+    border: 1px solid var(--af-course-border);
+    border-radius: 6px;
+    background: var(--af-course-surface) !important;
+}
+
+.af-pkuart-course #menuWrap a.af-pkuart-course-menu-priority,
+.af-pkuart-course #menuWrap a.af-pkuart-course-menu-priority span {
+    color: var(--c-title) !important;
+}
+
+.af-pkuart-course #menuWrap a.af-pkuart-course-menu-priority:hover,
+.af-pkuart-course #menuWrap a.af-pkuart-course-menu-priority:focus-visible {
+    border-color: var(--af-course-accent);
+    background: var(--c-hover) !important;
+}
+
+.af-pkuart-course #menuWrap a.af-pkuart-course-menu-priority span::after {
+    display: none;
+}
+
+.af-pkuart-course #content {
+    width: min(calc(100% - 2 * clamp(14px, 3vw, 40px)), 1160px);
+}
+
+.af-pkuart-course #pageTitleHeader {
+    border: 1px solid var(--af-course-border);
+    border-inline-start: 3px solid var(--af-course-accent);
+    border-radius: 7px;
+    background: var(--af-course-surface);
+}
+
+.af-pkuart-course #pageTitleHeader,
+.af-pkuart-course #pageTitleHeader * {
+    color: var(--af-course-ink) !important;
+}
+
+.af-pkuart-course :is(#content_listContainer > li, #listContainer, .gradeTableNew, .container > form) {
+    border-radius: 9px;
+}
+
+.af-pkuart-course #content_listContainer > li:hover {
+    border-color: var(--af-course-border);
+}
+
+.af-pkuart-course #metadata div.metaSection {
+    border-inline-start-color: var(--af-course-accent);
+    background: var(--af-course-surface) !important;
+}
+
+.af-pkuart-course #metadata .metaField,
+.af-pkuart-course #listContainer_databody .table-data-cell-value > a,
+.af-pkuart-course #grades_wrapper > div > div.gradable > a {
+    color: var(--af-course-ink);
+}
+
+.af-pkuart-course #listContainer_databody .table-data-cell-value > a:hover,
+.af-pkuart-course .gradeTableNew .grades_header {
+    background: var(--af-course-surface);
+}
+
+.af-pkuart-course :is(a, button, input, select):focus-visible {
+    outline: 2px solid var(--af-focus) !important;
+    outline-offset: 2px;
+}
+
+@media (max-width: 740px) {
+    .af-pkuart-course:has(#courseMenuPalette_contents) #globalNavPageContentArea {
+        padding-top: 60px;
+    }
+
+    .af-pkuart-course:has(#courseMenuPalette_contents) :is(#navigationPane, .locationPane nav.navigationPane) {
+        position: relative;
+        inset: auto;
+        float: none;
+        width: 100% !important;
+        height: auto;
+        margin-top: 0;
+    }
+
+    .af-pkuart-course nav.navigationPane::after {
+        display: none;
+    }
+
+    .af-pkuart-course #menuWrap {
+        border-inline-end: 0;
+        border-bottom: 1px solid var(--c-border);
+    }
+
+    .af-pkuart-course:has(#courseMenuPalette_contents) :is(#breadcrumbs, #contentPanel) {
+        float: none;
+        width: auto;
+        margin: 0 !important;
+    }
+
+    .af-pkuart-course:has(#courseMenuPalette_contents) #breadcrumbs span:not(.af-course-badge) {
+        font-size: 17px;
+    }
+}

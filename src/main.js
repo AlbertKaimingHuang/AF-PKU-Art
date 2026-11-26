@@ -1,4 +1,6 @@
 import applyStylesForCurrentPage from './style.js';
+import { initializeCourseProfiles } from './courseProfiles.js';
+import { initializeCourseSidebar } from './courseSidebar.js';
 import { initializeThemeManager, initializeThemeToggleButton } from './theme.js';
 import {
     initializeLogoNavigation,
@@ -26,6 +28,8 @@ initializeLogoNavigation();
 ensureSidebarVisible();
 overrideSiteIcons();
 removeCourseSerialNumbers();
+initializeCourseProfiles();
+initializeCourseSidebar();
 initializeDirectDownload();
 redirectGlobalMoreLink();
 enableDirectOpenLinks();

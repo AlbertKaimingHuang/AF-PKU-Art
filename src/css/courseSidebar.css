@@ -1,0 +1,19 @@
+#menuWrap a.af-pkuart-course-menu-priority {
+    display: block;
+    box-sizing: border-box;
+    min-height: 42px;
+    padding-block: 7px;
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+#menuWrap a.af-pkuart-course-menu-priority span {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+#menuWrap a.af-pkuart-course-menu-priority:focus-visible {
+    outline: 2px solid currentColor !important;
+    outline-offset: -2px;
+}

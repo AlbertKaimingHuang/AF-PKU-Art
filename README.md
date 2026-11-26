@@ -16,11 +16,14 @@ PKU Art 第一版发布于 2021 年 11 月，相对简陋；2022 年暑假更新
 
 </div>
 
-## AF Calendar 首页预览
+## AF Calendar 主题预览
 
-教学网首页采用 AF Calendar 的深蓝面板、课程色倒三角和浅蓝日间配色。当前学期课程用卡片展示，窄屏时课程和动态依次排列。截图使用示例课程与公告。
+当前学期的课程卡片可以单独编辑简称和颜色。默认颜色来自 AF Calendar 的课表，编辑后的偏好保存在本机浏览器。进入课程后，页面沿用对应课程的强调色，侧栏依次优先显示课程作业、教学内容、课堂实录和个人成绩。截图使用模拟页面与示例内容。
 
-![AF Calendar 风格的教学网首页](README.assets/af-calendar-preview.webp)
+![课程首页预览](README.assets/af-calendar-preview.webp)
+![课程作业与侧栏预览](README.assets/af-calendar-course-preview.webp)
+
+安装依赖后，运行 `AF_PKUART_PREVIEW=1 npx vite build`，将生成的 `dist/pku-art.user.js` 导入脚本管理器。试用时可暂停原版 PKU Art，避免样式叠加。
 
 ## 💫 碎碎念
 

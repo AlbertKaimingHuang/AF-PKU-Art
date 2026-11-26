@@ -1,0 +1,44 @@
+/* AF Calendar 的配色，沿用 PKU Art 的主题切换。 */
+:root:is(.af-pkuart-course, :has(.containerPortal)) {
+    --c-background: #edf2f9;
+    --c-sidebar: #e4ecf6;
+    --c-navbar: #f7faff;
+    --c-card: #f8fbff;
+    --c-border: #ccd8e9;
+    --c-hover: #e7effa;
+    --c-title: #101827;
+    --c-text: #50627b;
+    --c-accent: #315eaa;
+    --c-subtitle: #50627b;
+    --c-input-bg: #f7faff;
+    --c-focus: #ffffff;
+    --c-primary: #315eaa;
+    --c-primary-light: #e7effa;
+    --c-button: #e7effa;
+    --c-button-hover: #dce7f9;
+    --af-focus: #315eaa;
+    --af-course-tint: 11%;
+    --af-glow: #dce7f9;
+}
+
+:root.pku-art-dark:is(.af-pkuart-course, :has(.containerPortal)) {
+    --c-background: #101c30;
+    --c-sidebar: #0c1524;
+    --c-navbar: #0c1524;
+    --c-card: #182437;
+    --c-border: #3b4557;
+    --c-hover: #243042;
+    --c-title: #f3f6fc;
+    --c-text: #a6acb7;
+    --c-accent: #80a9e9;
+    --c-subtitle: #a6acb7;
+    --c-input-bg: #0c1524;
+    --c-focus: #182437;
+    --c-primary: #80a9e9;
+    --c-primary-light: #243042;
+    --c-button: #243042;
+    --c-button-hover: #34415b;
+    --af-focus: #769ee7;
+    --af-course-tint: 10%;
+    --af-glow: #202f4a;
+}

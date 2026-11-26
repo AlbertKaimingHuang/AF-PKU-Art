@@ -157,32 +157,13 @@ function overrideSiteIcons() {
 
 /**
  * 移除课程序号 - 清理课程列表中的课程编号和学期信息
- * 包括门户页面、通知流页面和右键菜单中的课程名称
+ * 包括通知流页面和课程切换菜单中的课程名称
  */
 function removeCourseSerialNumbers() {
     const url = window.location.href;
 
-    const isPortalPage =
-        /^https:\/\/course\.pku\.edu\.cn\/webapps\/?$|^https:\/\/course\.pku\.edu\.cn\/webapps\/portal\/\S*$/.test(url);
     const isAlertsStreamPage =
         /^https:\/\/course\.pku\.edu\.cn\/webapps\/streamViewer\/streamViewer\S*streamName=alerts\S*$/.test(url);
-
-    if (isPortalPage) {
-        const stripPortalSerials = () => {
-            const courseLinks = document.querySelectorAll(
-                '.containerPortal > div:not(:first-child) .portlet .portletList-img > li > a',
-            );
-            courseLinks.forEach((courseLink) => {
-                courseLink.innerHTML = courseLink.innerHTML
-                    .replace(/^.*?: /, '')
-                    .replace(/\(\d+-\d+学年第\d学期.*?\)/, '');
-            });
-            console.log('[PKU Art] course serial deleted: ' + courseLinks.length + ' courses');
-        };
-
-        stripPortalSerials();
-        document.addEventListener('DOMContentLoaded', stripPortalSerials);
-    }
 
     if (isAlertsStreamPage) {
         let alertCleanupTimer;
