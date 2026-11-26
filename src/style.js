@@ -1,6 +1,8 @@
 import afCalendarThemeStyles from './css/afCalendarTheme.css?inline';
 import afCalendarCourseStyles from './css/afCalendarCourse.css?inline';
 import courseSidebarStyles from './css/courseSidebar.css?inline';
+import courseHistoryStyles from './css/courseHistory.css?inline';
+import courseQuickNavStyles from './css/courseQuickNav.css?inline';
 import mainStyles from './css/main.css?inline';
 import arcoPaletteStyles from './css/arco-palette.css?inline';
 import iaaaOAuthPageStyles from './css/iaaaOAuthPage.css?inline';
@@ -370,6 +372,18 @@ const styleRules = [
         excludePatterns: [],
         styleContent: courseSidebarStyles,
         fileName: 'courseSidebar.css',
+    },
+    {
+        patterns: [/^https:\/\/course\.pku\.edu\.cn\/webapps(?:[/?#]|$)/],
+        excludePatterns: [],
+        styleContent: courseHistoryStyles,
+        fileName: 'courseHistory.css',
+    },
+    {
+        patterns: [/^https:\/\/course\.pku\.edu\.cn\/webapps(?:[/?#]|$)/],
+        excludePatterns: [],
+        styleContent: courseQuickNavStyles,
+        fileName: 'courseQuickNav.css',
     },
 ];
 

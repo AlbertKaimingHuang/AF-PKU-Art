@@ -1,0 +1,45 @@
+.containerPortal .portlet .af-history-heading {
+    display: inline-block;
+    margin: 0;
+    margin-inline-end: 12px;
+    vertical-align: middle;
+}
+
+.containerPortal .portlet .af-history-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 30px;
+    padding: 3px 9px;
+    border: 1px solid var(--c-border);
+    border-radius: 5px;
+    background: var(--c-card);
+    color: var(--c-text);
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.35;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.containerPortal .portlet .af-history-toggle:hover {
+    background: var(--c-hover);
+    color: var(--c-title);
+}
+
+.containerPortal .portlet .af-history-toggle::after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: translateY(-1px) rotate(45deg);
+}
+
+.containerPortal .portlet .af-history-toggle[aria-expanded='true']::after {
+    transform: translateY(1px) rotate(225deg);
+}
+
+.containerPortal .portlet .af-history-collapsed {
+    display: none !important;
+}

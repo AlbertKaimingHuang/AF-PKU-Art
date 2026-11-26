@@ -312,7 +312,7 @@ body:has(.containerPortal) {
     margin: 10px 0 0;
 }
 
-.containerPortal .af-current-module :is(.courseListing, .portletList-img):has(> .af-current-course) {
+.containerPortal .af-current-module .af-current-course-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
@@ -322,8 +322,9 @@ body:has(.containerPortal) {
 
 .af-current-module .af-current-course {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
+    column-gap: 4px;
     min-width: 0;
     margin: 0;
     padding: 0 8px 0 0 !important;
@@ -338,7 +339,7 @@ body:has(.containerPortal) {
     background: var(--c-hover);
 }
 
-.af-current-module .af-current-course > a {
+.af-current-module .af-current-course .af-course-link {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -351,7 +352,7 @@ body:has(.containerPortal) {
     text-decoration: none;
 }
 
-.af-current-module .af-current-course > a::before {
+.af-current-module .af-current-course .af-course-link::before {
     content: '';
     flex: 0 0 9px;
     height: 8px;
@@ -387,6 +388,31 @@ body:has(.containerPortal) {
     color: var(--c-text);
     font-size: 12px;
     font-weight: 400;
+}
+
+.af-current-module .af-current-course-list > :not(.af-current-course) {
+    grid-column: 1 / -1;
+}
+
+.af-course-pin {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--c-text);
+    font: inherit;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.af-course-pin:hover,
+.af-course-pin[aria-pressed="true"] {
+    color: var(--c-accent);
+    background: var(--c-button);
 }
 
 .af-course-edit,
@@ -583,7 +609,7 @@ body:has(.containerPortal) {
 }
 
 @media (max-width: 420px) {
-    .containerPortal .af-current-module :is(.courseListing, .portletList-img):has(> .af-current-course) {
+    .containerPortal .af-current-module .af-current-course-list {
         grid-template-columns: minmax(0, 1fr);
     }
 }

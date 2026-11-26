@@ -1,0 +1,77 @@
+#globalNavPageNavArea > .af-course-quick-nav {
+    position: absolute;
+    inset: 50% calc(clamp(12px, 3vw, 48px) + 128px) auto 154px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--c-border) transparent;
+    scroll-padding-inline: 4px;
+    text-align: start;
+}
+
+#globalNavPageNavArea .af-course-quick-nav > .af-course-quick-link {
+    --af-quick-accent: var(--af-quick-color, var(--c-accent));
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    min-height: 31px;
+    max-width: clamp(76px, 16vw, 150px);
+    margin: 0;
+    padding: 0 9px !important;
+    border: 1px solid color-mix(in srgb, var(--af-quick-accent) 30%, var(--c-border));
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--af-quick-accent) 9%, var(--c-card));
+    color: var(--c-title);
+    font-size: 12px;
+    font-weight: 550;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.af-course-quick-link > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.af-course-quick-link::before {
+    content: '';
+    flex: 0 0 8px;
+    height: 7px;
+    background: var(--af-quick-accent);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+#globalNavPageNavArea .af-course-quick-link[aria-current],
+#globalNavPageNavArea .af-course-quick-link:hover {
+    border-color: var(--af-quick-accent);
+    background: color-mix(in srgb, var(--af-quick-accent) 22%, var(--c-card));
+}
+
+#globalNavPageNavArea .af-course-quick-link[aria-current] {
+    font-weight: 700;
+}
+
+#globalNavPageNavArea .af-course-quick-link:focus-visible {
+    outline: 2px solid var(--af-focus, var(--c-accent)) !important;
+    outline-offset: -3px;
+}
+
+@media (max-width: 640px) {
+    #globalNavPageNavArea:has(> .af-course-quick-nav) {
+        background-position: 12px center !important;
+        background-size: auto 21px !important;
+    }
+
+    #globalNavPageNavArea > .af-course-quick-nav {
+        inset-inline-start: 98px;
+    }
+}

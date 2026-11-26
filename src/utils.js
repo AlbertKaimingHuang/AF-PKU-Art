@@ -43,6 +43,7 @@ function initializeLogoNavigation() {
     );
 
     const handleLogoClick = (event) => {
+        if (event.target.closest?.('.af-course-quick-nav')) return;
         const navArea = event.currentTarget;
         const clickOffsetX = event.clientX - navArea.getBoundingClientRect().left;
         const clickOffsetY = event.clientY - navArea.getBoundingClientRect().top;

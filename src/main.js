@@ -1,5 +1,6 @@
 import applyStylesForCurrentPage from './style.js';
 import { initializeCourseProfiles } from './courseProfiles.js';
+import { initializeCourseHistory } from './courseHistory.js';
 import { initializeCourseSidebar } from './courseSidebar.js';
 import { initializeThemeManager, initializeThemeToggleButton } from './theme.js';
 import {
@@ -29,6 +30,7 @@ ensureSidebarVisible();
 overrideSiteIcons();
 removeCourseSerialNumbers();
 initializeCourseProfiles();
+initializeCourseHistory();
 initializeCourseSidebar();
 initializeDirectDownload();
 redirectGlobalMoreLink();

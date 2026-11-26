@@ -1,3 +1,5 @@
+import { renderCourseQuickNav } from './courseQuickNav.js';
+
 const courseDefaults = new Map([
     ['计算机视觉', { alias: 'CV', color: '#77bb41' }],
     ['可视计算与交互概论', { alias: 'VCI', color: '#006d8f' }],
@@ -13,18 +15,21 @@ const defaultNames = new Map([
     ...Array.from(courseDefaults, ([name, { alias }]) => [alias, name]).filter(([alias]) => alias),
     ['计算机视觉导论', '计算机视觉'],
     ['马克思主义基本原理概论', '马克思主义基本原理'],
+    ['人工智能中的数学', 'AI中的数学'],
+    ['人工智能中的编程', 'AI中的编程'],
 ]);
 const fallback = { alias: '', color: '#80a9e9' };
 const membershipKey = 'af-pkuart.current-courses.v1';
 const profileKey = (id) => `af-pkuart.course-profile.v1.${id}`;
 const portalPath = /^\/webapps(?:\/?$|\/portal\/)/;
-const currentHeading = /^(?:当前学期课程|本学期课程|本学期的课程|Current(?: Term)? Courses|Courses for (?:the )?Current Term)[:：]?$/i;
+const currentHeading = /^(?:当前学期课程|本学期课程|本学期的课程|Current(?: (?:Term|Semester))? Courses|Current Semester|Courses for (?:the )?Current (?:Term|Semester))[:：]?$/i;
 const colorPattern = /^#[\da-f]{6}$/i;
 const idPattern = /^[a-z\d_-]{1,80}$/i;
+const wrappedIdPattern = /^PkId\{\s*key\s*=\s*(_\d+_\d+)(?=\s*[,}])/i;
 
 function displayCourseTitle(text) {
     return text.trim()
-        .replace(/^[\w.-]+\s*[:：]\s*/, '')
+        .replace(/^[\w.*•()（）-]+\s*[:：]\s*/, '')
         .replace(/\s*[(（]\d{2,4}\s*[-–—]\s*\d{2,4}学年第\s*\d+\s*学期[^)）]*[)）]\s*$/, '')
         .trim();
 }
@@ -36,14 +41,18 @@ function normalizedName(text) {
     return defaultNames.get(name) ?? (/^(?:体育.*)?羽毛球(?:初级|中级|高级)?$/.test(name) ? '羽毛球' : '');
 }
 
+function courseId(value) {
+    if (!value) return null;
+    return idPattern.test(value) ? value : wrappedIdPattern.exec(value)?.[1] ?? null;
+}
+
 function getCourseId(url) {
     if (url.origin !== location.origin || !url.pathname.startsWith('/webapps/')) {
         return null;
     }
 
-    const id = url.searchParams.get('course_id') ??
-        (url.searchParams.get('type')?.toLowerCase() === 'course' ? url.searchParams.get('id') : null);
-    return id && idPattern.test(id) ? id : null;
+    return courseId(url.searchParams.get('course_id')) ??
+        (url.searchParams.get('type')?.toLowerCase() === 'course' ? courseId(url.searchParams.get('id')) : null);
 }
 
 function readStorage(key) {
@@ -60,7 +69,49 @@ function readProfile(id, defaultName) {
     return {
         alias: typeof saved?.alias === 'string' ? saved.alias : base.alias,
         color: typeof saved?.color === 'string' && colorPattern.test(saved.color) ? saved.color : base.color,
+        pinned: saved?.pinned === true,
     };
+}
+
+function saveProfile(id, defaultName, profile) {
+    const base = courseDefaults.get(defaultName) ?? fallback;
+    if (profile.alias === base.alias && profile.color === base.color && !profile.pinned) {
+        localStorage.removeItem(profileKey(id));
+    } else {
+        localStorage.setItem(profileKey(id), JSON.stringify(profile));
+    }
+}
+
+function renderPinnedCourses(catalog, activeId) {
+    if (window.top !== window) return;
+
+    const courses = [];
+    for (const [id, entry] of Object.entries(catalog ?? {})) {
+        if (typeof entry?.title !== 'string' || typeof entry?.href !== 'string') continue;
+        const profile = readProfile(id, entry.defaultName);
+        if (!profile.pinned) continue;
+
+        try {
+            const url = new URL(entry.href, location.origin);
+            if (getCourseId(url) === id) {
+                courses.push({ id, title: entry.title, alias: profile.alias, color: profile.color, href: url.href });
+            }
+        } catch {
+            // Ignore URLs that are no longer valid.
+        }
+    }
+    renderCourseQuickNav(courses, activeId);
+}
+
+function getCurrentModule() {
+    return Array.from(document.querySelectorAll('.containerPortal .portlet')).find((portlet) => {
+        const heading = portlet.querySelector('.moduleTitle') ?? portlet.querySelector('h2');
+        if (!heading) return false;
+        const title = heading.cloneNode(true);
+        title.querySelectorAll('.moduleControlWrapper, .edit_controls, .contextMenuContainer, .hideoff, button, [aria-hidden="true"]')
+            .forEach((control) => control.remove());
+        return currentHeading.test(title.textContent.trim().replace(/\s+/g, ' '));
+    });
 }
 
 function watchPage(update) {
@@ -92,6 +143,7 @@ function watchPage(update) {
         document.addEventListener('DOMContentLoaded', start, { once: true });
     }
     window.addEventListener('pageshow', schedule);
+    window.addEventListener('popstate', schedule);
     window.addEventListener('storage', (event) => {
         if (!event.key || event.key === membershipKey || event.key.startsWith('af-pkuart.course-profile.v1.')) {
             schedule();
@@ -130,14 +182,9 @@ function createCourseEditor(onSave) {
     dialog.querySelector('[data-action="cancel"]').addEventListener('click', () => dialog.close());
     form.addEventListener('submit', (event) => {
         event.preventDefault();
-        const profile = { alias: alias.value.trim(), color: color.value };
-        const base = courseDefaults.get(course.defaultName) ?? fallback;
+        const profile = readProfile(course.id, course.defaultName);
         try {
-            if (profile.alias === base.alias && profile.color === base.color) {
-                localStorage.removeItem(profileKey(course.id));
-            } else {
-                localStorage.setItem(profileKey(course.id), JSON.stringify(profile));
-            }
+            saveProfile(course.id, course.defaultName, { ...profile, alias: alias.value.trim(), color: color.value });
         } catch {
             error.textContent = '浏览器无法保存课程偏好。';
             error.hidden = false;
@@ -161,33 +208,48 @@ function createCourseEditor(onSave) {
 
 function enhancePortal() {
     const decorated = new Map();
+    let courseLists = new Set();
     let currentModule;
     let openEditor;
 
     const refresh = () => {
-        const heading = Array.from(document.querySelectorAll('.containerPortal .portlet h2'))
-            .find((item) => currentHeading.test(item.textContent.trim()));
-        const module = heading?.closest('.portlet');
+        const module = getCurrentModule();
         if (module !== currentModule) {
             currentModule?.classList.remove('af-current-module');
             module?.classList.add('af-current-module');
             currentModule = module;
         }
 
-        const links = module?.querySelectorAll(':is(.courseListing, .portletList-img) > li > a[href]') ?? [];
+        const links = module?.querySelectorAll('li a[href]') ?? [];
         const active = new Map();
         const currentLinks = new Map();
+        const rows = new Set();
+        const lists = new Set();
         for (const link of links) {
+            const row = link.closest('li');
+            const list = row?.parentElement;
+            if (!list?.matches('ul, ol') || rows.has(row) || !link.textContent.trim()) continue;
+
             try {
-                const id = getCourseId(new URL(link.href, location.href));
-                if (id) currentLinks.set(link, id);
+                const url = new URL(link.href, location.href);
+                const id = getCourseId(url);
+                if (id) {
+                    currentLinks.set(link, { id, row, href: url.href });
+                    rows.add(row);
+                    lists.add(list);
+                }
             } catch {
                 // Ignore malformed, non-course links in the list.
             }
         }
+        for (const list of courseLists) {
+            if (!lists.has(list)) list.classList.remove('af-current-course-list');
+        }
+        for (const list of lists) list.classList.add('af-current-course-list');
+        courseLists = lists;
 
         for (const [link, record] of decorated) {
-            const isCurrent = currentLinks.get(link) === record.id;
+            const isCurrent = currentLinks.get(link)?.id === record.id && currentLinks.get(link)?.row === record.row;
             const labelIntact = record.label.parentElement === link &&
                 record.original.parentElement === record.label &&
                 record.native.parentElement === record.original;
@@ -196,16 +258,17 @@ function enhancePortal() {
                     record.label.replaceWith(...record.native.childNodes);
                 }
                 record.edit.remove();
+                record.pin.remove();
+                link.classList.remove('af-course-link');
                 record.row.classList.remove('af-current-course');
                 record.row.style.removeProperty('--af-course-color');
                 decorated.delete(link);
             }
         }
 
-        for (const [link, id] of currentLinks) {
+        for (const [link, { id, row, href }] of currentLinks) {
             let record = decorated.get(link);
             if (!record) {
-                const row = link.parentElement;
                 const label = document.createElement('span');
                 label.className = 'af-course-label';
                 const native = document.createElement('span');
@@ -220,17 +283,30 @@ function enhancePortal() {
                 alias.className = 'af-course-alias';
                 label.append(alias, original);
                 link.append(label);
+                link.classList.add('af-course-link');
 
                 const edit = document.createElement('button');
                 edit.type = 'button';
                 edit.className = 'af-course-edit';
                 edit.textContent = '编辑';
-                record = { id, row, label, original, native, title, alias, edit };
+                const pin = document.createElement('button');
+                pin.type = 'button';
+                pin.className = 'af-course-pin';
+                record = { id, row, label, original, native, title, alias, edit, pin };
+                pin.addEventListener('click', () => {
+                    const profile = readProfile(id, record.defaultName);
+                    try {
+                        saveProfile(id, record.defaultName, { ...profile, pinned: !profile.pinned });
+                        refresh();
+                    } catch {
+                        window.alert('浏览器无法保存重点课设置。');
+                    }
+                });
                 edit.addEventListener('click', () => {
                     openEditor ??= createCourseEditor(refresh);
                     openEditor(record);
                 });
-                row.append(edit);
+                row.append(pin, edit);
                 row.classList.add('af-current-course');
                 decorated.set(link, record);
             }
@@ -245,9 +321,14 @@ function enhancePortal() {
                 record.title.textContent = name;
             }
             const profile = readProfile(id, record.defaultName);
-            active.set(id, record.defaultName);
+            active.set(id, { defaultName: record.defaultName, title: name, href });
             record.row.style.setProperty('--af-course-color', profile.color);
             record.edit.setAttribute('aria-label', `编辑${name}的简称和颜色`);
+            record.pin.setAttribute('aria-pressed', String(profile.pinned));
+            record.pin.setAttribute('aria-label', `${name}重点课`);
+            record.pin.title = profile.pinned ? '取消重点课' : '设为重点课';
+            const star = profile.pinned ? '★' : '☆';
+            if (record.pin.textContent !== star) record.pin.textContent = star;
             if (record.alias.textContent !== profile.alias) {
                 record.alias.textContent = profile.alias;
             }
@@ -255,14 +336,18 @@ function enhancePortal() {
         }
 
         if (active.size || module?.querySelector('.noItems')) {
+            const catalog = Object.fromEntries(active);
+            renderPinnedCourses(catalog, null);
             try {
-                const membership = JSON.stringify(Object.fromEntries(active));
+                const membership = JSON.stringify(catalog);
                 if (localStorage.getItem(membershipKey) !== membership) {
                     localStorage.setItem(membershipKey, membership);
                 }
             } catch {
                 // 默认课程样式也可以在禁用本地存储时显示。
             }
+        } else {
+            renderPinnedCourses(readStorage(membershipKey), null);
         }
     };
 
@@ -278,12 +363,12 @@ function enhanceCoursePage() {
 
     watchPage(() => {
         const menu = document.getElementById('courseMenuPalette_contents');
-        if (!urlId && !menu) return;
-        root.classList.add('af-pkuart-course');
-
         const shellId = document.querySelector('input[name="course_id"]')?.value;
-        const id = urlId ?? (shellId && idPattern.test(shellId) ? shellId : null);
+        const id = getCourseId(new URL(location.href)) ?? courseId(shellId);
         const active = readStorage(membershipKey);
+        if (!id && !menu) return;
+        root.classList.add('af-pkuart-course');
+        renderPinnedCourses(active, id);
         const enrolled = id && active && Object.hasOwn(active, id);
         root.classList.toggle('af-course-profile', Boolean(enrolled));
         if (!enrolled) {
@@ -292,7 +377,8 @@ function enhanceCoursePage() {
             return;
         }
 
-        const profile = readProfile(id, active[id]);
+        const entry = active[id];
+        const profile = readProfile(id, typeof entry === 'string' ? entry : entry?.defaultName);
         root.style.setProperty('--af-course-color', profile.color);
         const title = document.querySelector('#breadcrumbs .coursePath');
         let badge = title?.querySelector('.af-course-badge');
