@@ -23,7 +23,7 @@ for (const [name, { alias }] of courseDefaults) {
 const fallback = { alias: '', color: '#80a9e9' };
 const membershipKey = 'af-pkuart.current-courses.v1';
 const profileKey = (id) => `af-pkuart.course-profile.v1.${id}`;
-const portalPath = /^\/webapps(?:\/?$|\/portal\/)/;
+const portalPath = /^\/webapps(?:\/?$|\/portal(?:\/|$))/;
 const currentHeading = /^(?:当前学期课程|本学期课程|本学期的课程|Current(?: (?:Term|Semester))? Courses|Current Semester|Courses for (?:the )?Current (?:Term|Semester))[:：]?$/i;
 const colorPattern = /^#[\da-f]{6}$/i;
 const idPattern = /^[a-z\d_-]{1,80}$/i;

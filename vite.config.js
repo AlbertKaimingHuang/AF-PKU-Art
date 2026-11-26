@@ -23,15 +23,20 @@ export default defineConfig({
         }),
         mkcert(),
         monkey({
-            entry: 'src/main.js',
+            entry: isAFPreview ? 'src/teaching/main.js' : 'src/main.js',
             userscript: {
                 icon: 'http://cdn.arthals.ink/Arthals-mcskin.png',
                 ...(isAFPreview ? {
                     namespace: 'af-pkuart/calendar-preview',
                     name: 'AF PKUArt · 首页预览',
                     description: '融入 AF Calendar 美术设计的北大教学网。',
-                    match: ['https://course.pku.edu.cn/webapps', 'https://course.pku.edu.cn/webapps/*'],
-                    version: '0.3.1',
+                    match: [
+                        'https://course.pku.edu.cn/',
+                        'https://course.pku.edu.cn/webapps',
+                        'https://course.pku.edu.cn/webapps/*',
+                        'https://onlineroomse.pku.edu.cn/player*',
+                    ],
+                    version: '0.4.0',
                     supportURL: 'https://github.com/AlbertKaimingHuang/AF-PKU-Art',
                 } : {
                     namespace: 'arthals/pku-art',

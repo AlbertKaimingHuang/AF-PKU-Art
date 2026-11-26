@@ -1,0 +1,187 @@
+:root:is([data-af-page='staff'], [data-af-page='classroom'], [data-af-page='discussion'], [data-af-page='groups'], [data-af-page='oral-training']) {
+    --af-community-accent: var(--af-page-accent, var(--af-accent));
+    --af-community-divider: color-mix(in srgb, var(--af-community-accent) 20%, var(--af-border));
+}
+
+:root:is([data-af-page='staff'], [data-af-page='classroom'], [data-af-page='discussion'], [data-af-page='oral-training']) #containerdiv {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding: clamp(12px, 2vw, 22px);
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+    color: var(--af-ink);
+}
+
+/* Keep the original administrative, search, and pagination tools */
+:root:is([data-af-page='staff'], [data-af-page='classroom'], [data-af-page='discussion'], [data-af-page='groups'], [data-af-page='oral-training']) #actionbar {
+    margin-block-end: 12px;
+    padding-block-end: 7px;
+    border-block-end: 1px solid var(--af-border);
+    background: transparent;
+    box-shadow: none;
+}
+
+:root:is([data-af-page='staff'], [data-af-page='classroom'], [data-af-page='discussion'], [data-af-page='groups'], [data-af-page='oral-training']) #actionbar :is(.mainButton, .secondaryButton) > a {
+    border: 1px solid var(--af-border);
+    border-radius: 6px;
+    background: var(--af-raised);
+    color: var(--af-ink);
+    text-shadow: none;
+    box-shadow: none;
+}
+
+:root:is([data-af-page='staff'], [data-af-page='classroom'], [data-af-page='discussion'], [data-af-page='groups'], [data-af-page='oral-training']) #actionbar :is(.mainButton, .secondaryButton) > a:is(:hover, .liveAreaTab, [aria-current='page']) {
+    border-color: var(--af-community-accent);
+    background: var(--af-tint);
+}
+
+:root:is([data-af-page='staff'], [data-af-page='classroom'], [data-af-page='discussion'], [data-af-page='oral-training']) #searchForm {
+    margin-block: 0 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--af-border);
+    border-radius: 7px;
+    background: var(--af-raised);
+    color: var(--af-ink);
+}
+
+:root:is([data-af-page='staff'], [data-af-page='classroom'], [data-af-page='discussion'], [data-af-page='groups'], [data-af-page='oral-training']) :is(table.inventory, table.splashTable) {
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    border-spacing: 0;
+    background: var(--af-surface);
+    color: var(--af-ink);
+}
+
+:root:is([data-af-page='staff'], [data-af-page='classroom'], [data-af-page='discussion'], [data-af-page='groups'], [data-af-page='oral-training']) :is(table.inventory, table.splashTable) > thead > tr > th {
+    padding: 9px 10px;
+    border-color: var(--af-community-divider);
+    background: var(--af-raised);
+    color: var(--af-ink);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+:root:is([data-af-page='staff'], [data-af-page='classroom'], [data-af-page='discussion'], [data-af-page='groups'], [data-af-page='oral-training']) :is(table.inventory, table.splashTable) > tbody > tr > :is(th, td) {
+    padding: 9px 10px;
+    border-color: var(--af-border);
+    background: var(--af-surface);
+    color: var(--af-ink);
+    line-height: 1.5;
+}
+
+:root:is([data-af-page='staff'], [data-af-page='classroom'], [data-af-page='discussion'], [data-af-page='groups'], [data-af-page='oral-training']) :is(table.inventory, table.splashTable) > tbody > tr:is(:hover, :focus-within) > :is(th, td) {
+    background: var(--af-raised);
+}
+
+:root[data-af-page='staff'] #containerdiv .backLink {
+    margin-block-start: 12px;
+}
+
+:root[data-af-page='classroom'] :is(#containerdiv .liveArea, #actionbar + .containerOptions) {
+    border-color: var(--af-community-divider);
+    border-radius: 7px;
+    background: var(--af-raised);
+}
+
+:root[data-af-page='oral-training'] #containerdiv :is(audio, video, textarea) {
+    max-inline-size: 100%;
+}
+
+/* Discussion posts, threading controls, and attachments */
+:root[data-af-page='discussion'] .thread-detail-page .contentBox {
+    background: transparent;
+}
+
+:root[data-af-page='discussion'] .db-message-wrapper {
+    margin-block-end: 14px;
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+    color: var(--af-ink);
+    box-shadow: none;
+}
+
+:root[data-af-page='discussion'] .db-message-wrapper :is(.message-wrapper-inner, .messageTemplate, .db-reply-block) {
+    border-color: var(--af-border);
+    background: transparent;
+    box-shadow: none;
+}
+
+:root[data-af-page='discussion'] .db-message-wrapper .vtbegenerated {
+    color: var(--af-ink);
+    line-height: 1.65;
+}
+
+:root[data-af-page='discussion'] .db-message-wrapper .db_msg_metadata {
+    border-color: var(--af-community-divider);
+    border-radius: 6px;
+    background: var(--af-raised);
+    color: var(--af-muted);
+    box-shadow: none;
+}
+
+:root[data-af-page='discussion'] :is(.dbAttachment, .threadButtons .reply, .threadButtons .browse) {
+    border: 1px solid var(--af-border);
+    border-radius: 6px;
+    background: var(--af-raised);
+    color: var(--af-ink);
+    text-shadow: none;
+    box-shadow: none;
+}
+
+:root[data-af-page='discussion'] :is(.dbAttachment, .threadButtons .reply, .threadButtons .browse):is(:hover, :focus-within) {
+    border-color: var(--af-community-accent);
+    background: var(--af-tint);
+}
+
+:root[data-af-page='discussion'] .db-message .profileCardAvatarThumb img {
+    border: 1px solid var(--af-border);
+    border-radius: 7px;
+}
+
+:root[data-af-page='discussion'] table.inventory .unread-count:not(.none) {
+    border-color: var(--af-community-divider);
+    border-radius: 5px;
+    background: var(--af-tint);
+    color: var(--af-ink);
+}
+
+:root[data-af-page='discussion'] #inlineMessageForm :is(.db-reply-block, #bottom_submitButtonRow) {
+    border-color: var(--af-border);
+    background: var(--af-surface);
+}
+
+/* Group tools and member directory */
+:root[data-af-page='groups'] #column0 .portlet {
+    box-sizing: border-box;
+    margin-block-end: 12px;
+    padding: clamp(12px, 2vw, 20px);
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+    color: var(--af-ink);
+}
+
+:root[data-af-page='groups'] #column0 .portlet :is(h2, h3) {
+    color: var(--af-ink);
+    background: transparent;
+    font-weight: 650;
+}
+
+:root[data-af-page='groups'] #column0 .portlet h2 {
+    border-block-end: 1px solid var(--af-community-divider);
+}
+
+:root[data-af-page='groups'] #column0 .portlet .collapsible {
+    border-color: var(--af-border);
+    color: var(--af-muted);
+}
+
+:root[data-af-page='groups'] .userEmailLabel > li {
+    padding-block: 6px;
+}
+
+:root[data-af-page='groups'] .userEmailLabel > li + li {
+    border-block-start: 1px solid var(--af-border);
+}

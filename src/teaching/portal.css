@@ -1,0 +1,436 @@
+/* 沿用门户的工具、课程和动态三列。 */
+#globalNavPageContentArea :is(.locationPane, .contentPaneWide, #content, .container) {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.containerPortal {
+    --af-rail-width: clamp(160px, 16vw, 216px);
+    --af-gutter: clamp(16px, 2.8vw, 44px);
+    display: grid;
+    grid-template-columns: var(--af-rail-width) minmax(0, 1.85fr) minmax(0, 1fr);
+    gap: clamp(14px, 1.7vw, 26px);
+    box-sizing: border-box;
+    min-height: calc(100vh - var(--af-toolbar-height));
+    padding-right: var(--af-gutter);
+    background:
+        radial-gradient(ellipse 60% 28rem at 66% 0, var(--af-glow), transparent),
+        var(--c-background);
+}
+
+.locationPane .paneTabs {
+    color: var(--af-muted);
+    background: var(--af-bg);
+}
+
+.containerPortal::after {
+    display: none;
+}
+
+.containerPortal > :is(#column0, #column1, #column2) {
+    float: none;
+    width: auto !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 30px 0 36px;
+}
+
+.containerPortal > #column0 {
+    display: flex;
+    flex-direction: column;
+    padding-inline: 16px;
+    background: var(--c-sidebar);
+    border-inline-end: 1px solid var(--c-border);
+}
+
+#column0::after {
+    content: 'AF PKUArt';
+    margin-top: auto;
+    padding: 32px 12px 0;
+    color: var(--c-text);
+    font-size: 11px;
+}
+
+.containerPortal > #column1 {
+    margin-inline-start: clamp(0px, 1vw, 16px) !important;
+}
+
+.containerPortal .portlet {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 20px;
+    margin: 0 0 16px;
+    border: 1px solid var(--c-border);
+    border-radius: 9px;
+    background: var(--c-card);
+    color: var(--c-text);
+    overflow-wrap: anywhere;
+}
+
+#column0 > .portlet {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.containerPortal .portlet h2 {
+    margin: 0 0 14px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--c-title);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+#column0 .portlet h2 {
+    margin: 0 0 10px;
+    padding-inline: 12px;
+    color: var(--c-text);
+    font-size: 13px;
+}
+
+.containerPortal .portlet.af-current-module {
+    padding: clamp(16px, 2vw, 26px);
+}
+
+.containerPortal .portlet.af-current-module h2 {
+    color: var(--c-title);
+    font-size: 23px;
+    letter-spacing: -0.02em;
+}
+
+.containerPortal .portlet :is(.collapsible, .portletList li, .portletList-img li) {
+    border: 0;
+}
+
+.containerPortal .portlet .collapsible {
+    padding: 0;
+}
+
+#column0 .portlet .portletList {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+#column0 .portlet .portletList li {
+    padding: 0;
+    margin: 2px 0;
+}
+
+#column0 .portlet .portletList a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 37px;
+    padding: 6px 12px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    color: var(--c-title);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+#column0 .portlet .portletList a:hover {
+    background: var(--c-hover);
+}
+
+.containerPortal .portlet :is(.courseListing, .portletList-img) {
+    margin: 10px 0 0;
+}
+
+.containerPortal .af-current-module .af-current-course-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+}
+
+.af-current-module .af-current-course {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: 4px;
+    min-width: 0;
+    margin: 0;
+    padding: 0 8px 0 0 !important;
+    border: 1px solid color-mix(in srgb, var(--af-course-color) 35%, var(--c-border)) !important;
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--af-course-color) var(--af-course-tint), var(--c-card));
+}
+
+.af-current-module .af-current-course:hover,
+.af-current-module .af-current-course:focus-within {
+    border-color: var(--af-course-color) !important;
+    background: var(--c-hover);
+}
+
+.af-current-module .af-current-course .af-course-link {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 63px;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    color: var(--c-title);
+    line-height: 1.45;
+    text-decoration: none;
+}
+
+.af-course-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.af-course-label > :not([hidden]) {
+    display: block;
+}
+
+.af-course-label [hidden] {
+    display: none;
+}
+
+.af-course-original {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.af-course-alias {
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.af-course-alias:not([hidden]) + .af-course-original {
+    color: var(--c-text);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.af-current-module .af-current-course-list > :not(.af-current-course) {
+    grid-column: 1 / -1;
+}
+
+.af-course-pin {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--c-text);
+    font: inherit;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.af-course-pin:hover,
+.af-course-pin[aria-pressed="true"] {
+    color: var(--c-accent);
+    background: var(--c-button);
+}
+
+.af-course-edit,
+.af-course-dialog button {
+    padding: 5px 8px;
+    border: 1px solid var(--c-border);
+    border-radius: 5px;
+    background: var(--c-card);
+    color: var(--c-text);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.af-course-edit:hover,
+.af-course-dialog button:hover {
+    background: var(--c-button-hover);
+    color: var(--c-title);
+}
+
+.af-course-dialog {
+    box-sizing: border-box;
+    width: min(390px, calc(100% - 24px));
+    max-width: none;
+    padding: 20px;
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
+    background: var(--c-card);
+    color: var(--c-title);
+}
+
+.af-course-dialog::backdrop {
+    background: rgb(3 11 25 / 60%);
+}
+
+.af-course-dialog h2 {
+    margin: 0 0 16px;
+    font-size: 17px;
+    color: var(--c-title);
+}
+
+.af-course-dialog label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.af-course-dialog input {
+    box-sizing: border-box;
+    width: min(65%, 230px);
+    padding: 6px 8px;
+    border: 1px solid var(--c-border);
+    border-radius: 5px;
+    background: var(--c-input-bg);
+    color: var(--c-title);
+    font: inherit;
+}
+
+.af-course-dialog input[type='color'] {
+    width: 56px;
+    height: 32px;
+    padding: 3px;
+}
+
+.af-course-dialog footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    margin-top: 16px;
+}
+
+.af-course-dialog [type='submit'] {
+    background: var(--c-button);
+    color: var(--c-title);
+    font-weight: 600;
+}
+
+.af-course-dialog-error {
+    color: var(--red-6);
+}
+
+#column1 .portlet:not(.af-current-module) :is(.courseListing, .portletList-img) {
+    padding: 0;
+    list-style: none;
+}
+
+#column1 .portlet:not(.af-current-module) :is(.courseListing, .portletList-img) > li {
+    padding-block: 5px;
+}
+
+#column1 .portlet:not(.af-current-module) :is(.courseListing, .portletList-img) a {
+    color: var(--c-title);
+}
+
+#column2 .portlet .portletList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#column2 .portlet .portletList > li + li {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--c-border);
+}
+
+#column2 .portlet .moreLink {
+    margin: 14px 0 0;
+    text-align: end;
+}
+
+#column2 .portlet .moreLink a {
+    color: var(--c-accent);
+}
+
+#column2 .portlet :is(h3, a) {
+    color: var(--c-title);
+}
+
+#column2 .portlet a:hover {
+    color: var(--c-accent);
+    text-decoration: underline;
+}
+
+.containerPortal .noItems {
+    text-align: left;
+}
+
+:root:has(.containerPortal) :is(a, button, input, select):focus-visible {
+    outline: 2px solid var(--af-focus) !important;
+    outline-offset: 2px;
+}
+
+@media (max-width: 1050px) {
+    .containerPortal {
+        grid-template-columns: var(--af-rail-width) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+    }
+
+    .containerPortal > #column0 {
+        grid-row: 1 / 3;
+    }
+
+    .containerPortal > #column1 {
+        margin-inline-start: 0 !important;
+        padding-bottom: 0;
+    }
+
+    .containerPortal > #column2 {
+        padding-top: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .containerPortal {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        padding-inline: 12px;
+        gap: 0;
+    }
+
+    .containerPortal > #column0 {
+        grid-row: auto;
+        margin-inline: -12px !important;
+        padding: 12px;
+        border: 0;
+        border-bottom: 1px solid var(--c-border);
+    }
+
+    #column0::after {
+        display: none;
+    }
+
+    #column0 .portlet,
+    #column0 .portlet h2 {
+        margin-bottom: 0;
+    }
+
+    #column0 .portlet .portletList {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 4px;
+    }
+
+    .containerPortal > #column1 {
+        padding-top: 16px;
+    }
+
+    .containerPortal .portlet {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 420px) {
+    .containerPortal .af-current-module .af-current-course-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

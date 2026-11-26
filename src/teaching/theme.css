@@ -1,0 +1,64 @@
+:root[data-af-page] {
+    color-scheme: light;
+    --af-bg: #edf2f9;
+    --af-surface: #f8fbff;
+    --af-raised: #e7effa;
+    --af-sidebar: #e4ecf6;
+    --af-navbar: #f7faff;
+    --af-border: #ccd8e9;
+    --af-ink: #101827;
+    --af-muted: #50627b;
+    --af-accent: #315eaa;
+    --af-focus: #315eaa;
+    --af-glow: #dce7f9;
+    --af-radius: 9px;
+    --af-toolbar-height: 60px;
+    --af-sidebar-width: clamp(168px, 17vw, 232px);
+    --af-page-accent: var(--af-course-color, var(--af-accent));
+    --af-accent-ink: color-mix(in srgb, var(--af-page-accent) 45%, var(--af-ink));
+    --af-tint: color-mix(in srgb, var(--af-page-accent) 12%, var(--af-surface));
+    --af-accent-border: color-mix(in srgb, var(--af-page-accent) 36%, var(--af-border));
+    --af-logo: url('../css/src/PKU_Logo.svg?inline');
+    --af-icon-notifications: url('../css/src/remind.svg?inline');
+    --af-icon-logout: url('../css/src/exit.svg?inline');
+}
+
+:root[data-af-page][data-af-theme='dark'] {
+    color-scheme: dark;
+    --af-bg: #101c30;
+    --af-surface: #182437;
+    --af-raised: #243042;
+    --af-sidebar: #0c1524;
+    --af-navbar: #0c1524;
+    --af-border: #3b4557;
+    --af-ink: #f3f6fc;
+    --af-muted: #a6acb7;
+    --af-accent: #80a9e9;
+    --af-focus: #769ee7;
+    --af-glow: #202f4a;
+    --af-logo: url('../css/src/PKU_Logo_Dark.svg?inline');
+    --af-icon-notifications: url('../css/src/remind_dark.svg?inline');
+    --af-icon-logout: url('../css/src/exit_dark.svg?inline');
+}
+
+/* Keep the existing AF course controls and the two download adapters on the same palette. */
+:root[data-af-page] {
+    --c-background: var(--af-bg);
+    --c-navbar: var(--af-navbar);
+    --c-sidebar: var(--af-sidebar);
+    --c-card: var(--af-surface);
+    --c-border: var(--af-border);
+    --c-title: var(--af-ink);
+    --c-text: var(--af-muted);
+    --c-subtitle: var(--af-muted);
+    --c-button: var(--af-raised);
+    --c-button-hover: var(--af-glow);
+    --c-hover: var(--af-raised);
+    --c-accent: var(--af-accent);
+    --c-primary: var(--af-accent);
+    --c-primary-light: var(--af-tint);
+    --c-input-bg: var(--af-navbar);
+    --c-title-icon: var(--af-ink);
+    --af-course-tint: 11%;
+    --red-6: #dd7386;
+}

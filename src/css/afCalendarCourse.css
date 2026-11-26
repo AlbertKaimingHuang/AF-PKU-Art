@@ -86,14 +86,6 @@
     line-height: 1.4;
 }
 
-.af-course-badge::before {
-    content: '';
-    width: 8px;
-    height: 7px;
-    background: var(--af-course-color);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-}
-
 .af-pkuart-course #courseMenuPalette_paletteTitleHeading h3 {
     border-inline-start-color: var(--af-course-accent);
 }

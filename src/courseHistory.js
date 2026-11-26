@@ -1,4 +1,4 @@
-const portalPath = /^\/webapps(?:\/?$|\/portal\/)/;
+const portalPath = /^\/webapps(?:\/?$|\/portal(?:\/|$))/;
 const chineseTitle = /^(?:(?:历史|歷史)(?:学期|學期)?|往期|往年|历年|歷年|过往|過往|以往|以前(?:学期|學期)?)(?:的)?(?:课程|課程)$/u;
 const englishTitle = /^(?:history|course history|history courses|(?:past|previous) (?:(?:semester|term)s?(?: courses)?|courses)|courses (?:from|for) (?:the )?(?:past|previous) (?:semester|term)s?)$/i;
 const headingControls = 'button, .edit_controls, .contextMenuContainer, .contextMenuLink, .moduleControlWrapper, .hideoff, .sr-only, [role="menu"], [aria-hidden="true"], a[aria-haspopup]';

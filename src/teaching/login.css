@@ -1,0 +1,41 @@
+:root[data-af-page='login'] body {
+    background: radial-gradient(ellipse at 50% 0, var(--af-glow), transparent 45rem), var(--af-bg);
+}
+
+:root[data-af-page='login'] #login {
+    box-sizing: border-box;
+    width: min(92vw, 480px);
+    margin: clamp(42px, 12vh, 160px) auto 30px;
+    padding: 74px clamp(18px, 4vw, 32px) 28px;
+    border: 1px solid var(--af-border);
+    border-radius: 12px;
+    color: var(--af-ink);
+    background: var(--af-surface) var(--af-logo) no-repeat center 25px / auto 32px;
+}
+
+:root[data-af-page='login'] #login form {
+    min-width: 0;
+    margin: 0;
+}
+
+:root[data-af-page='login'] #login :is(.login_stu, .login_teacher) {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 8px 0;
+    float: none;
+}
+
+:root[data-af-page='login'] #login :is(.login_stu, .login_teacher) a {
+    display: block;
+    padding: 10px 14px;
+    border: 1px solid var(--af-accent-border);
+    border-radius: 7px;
+    background: var(--af-tint);
+    color: var(--af-accent-ink);
+    text-align: center;
+    text-decoration: none;
+}
+
+:root[data-af-page='login'] #login a:hover {
+    text-decoration: underline;
+}

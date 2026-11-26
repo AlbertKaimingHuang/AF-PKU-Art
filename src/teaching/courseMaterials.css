@@ -1,0 +1,262 @@
+:root:is([data-af-page='content'], [data-af-page='announcements'], [data-af-page='blank'], [data-af-page='external-link'], [data-af-page='file-preview']) {
+    --af-material-accent: var(--af-page-accent, var(--af-accent));
+    --af-material-link: var(--af-accent-ink);
+    --af-material-divider: color-mix(in srgb, var(--af-material-accent) 20%, var(--af-border));
+}
+
+/* Course materials and folders */
+:root[data-af-page='content'] :is(#content_listContainer, #pageList .buildList) {
+    margin-block: 0;
+    padding-inline-start: 0;
+}
+
+:root[data-af-page='content'] :is(#content_listContainer > li, #pageList .liItem, #pageList .buildList > li):not(.divider) {
+    box-sizing: border-box;
+    position: relative;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    margin-block: 0 10px;
+    padding: clamp(13px, 2vw, 20px);
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+    color: var(--af-ink);
+    overflow-wrap: anywhere;
+}
+
+:root[data-af-page='content'] :is(#content_listContainer > li, #pageList .liItem, #pageList .buildList > li):focus-within {
+    border-color: var(--af-material-accent);
+}
+
+:root[data-af-page='content'] #content_listContainer > li > .item {
+    margin: 0;
+    padding: 0;
+}
+
+:root[data-af-page='content'] #content_listContainer > li > img + .item {
+    min-block-size: 32px;
+    padding-inline-start: 44px;
+}
+
+:root[data-af-page='content'] #content_listContainer > li:has(> img + .item) > img {
+    position: absolute;
+    inset: auto;
+    inset-block-start: clamp(13px, 2vw, 20px);
+    inset-inline-start: clamp(13px, 2vw, 20px);
+    box-sizing: border-box;
+    inline-size: 32px;
+    block-size: 32px;
+    padding: 3px;
+    border: 1px solid var(--af-material-divider);
+    border-radius: 6px;
+    background: var(--af-raised);
+    object-fit: contain;
+}
+
+:root[data-af-page='content'] :is(#content_listContainer, #pageList) .item h3 {
+    margin-block: 0 4px;
+    color: var(--af-ink);
+    font-size: clamp(15px, 1.45vw, 18px);
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+:root[data-af-page='content'] #content_listContainer > li > .details {
+    margin: 0;
+    padding: 0;
+    color: var(--af-muted);
+    line-height: 1.65;
+}
+
+:root[data-af-page='content'] #content_listContainer > li > .item + .details:has(> :not(.alignPanel)) {
+    margin-block-start: 10px;
+    padding-block-start: 10px;
+    border-block-start: 1px solid var(--af-border);
+}
+
+:root[data-af-page='content'] :is(#content_listContainer, #pageList) .details :is(img, iframe, video) {
+    max-inline-size: 100%;
+}
+
+:root[data-af-page='content'] :is(#content_listContainer .item h3, #content_listContainer .details, #pageList) a[href]:not(.contextMenuLink) {
+    color: var(--af-material-link);
+    text-underline-offset: 0.18em;
+}
+
+/* Course announcements and personal announcement filters */
+:root[data-af-page='announcements'] :is(#announcementList, .announcementList) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+:root[data-af-page='announcements'] :is(#announcementList, .announcementList) > li {
+    box-sizing: border-box;
+    position: relative;
+    margin-block: 0 14px;
+    padding: clamp(14px, 2.4vw, 24px);
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+    color: var(--af-ink);
+    overflow-wrap: anywhere;
+}
+
+:root[data-af-page='announcements'] :is(#announcementList, .announcementList) > li > h3 {
+    margin-block: 0 10px;
+    color: var(--af-ink);
+    font-size: clamp(16px, 1.8vw, 20px);
+    font-weight: 650;
+    line-height: 1.42;
+}
+
+:root[data-af-page='announcements'] :is(#announcementList, .announcementList) > li > .announcementInfo {
+    margin-block: 0 12px;
+    padding: 0;
+    border: 0;
+    color: var(--af-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+:root[data-af-page='announcements'] :is(#announcementList, .announcementList) > li > .announcementInfo > p {
+    display: inline-block;
+    margin: 0;
+    margin-inline-end: 6px;
+    margin-block-end: 5px;
+    padding: 3px 8px;
+    border: 1px solid var(--af-material-divider);
+    border-radius: 6px;
+    background: var(--af-raised);
+    color: var(--af-muted);
+}
+
+:root[data-af-page='announcements'] :is(#announcementList, .announcementList) > li > .details {
+    margin: 0;
+    padding-block-start: 12px;
+    border-block-start: 1px solid var(--af-border);
+    color: var(--af-ink);
+    line-height: 1.65;
+}
+
+:root[data-af-page='announcements'] :is(#announcementList, .announcementList) .details a[href]:not(.contextMenuLink) {
+    color: var(--af-material-link);
+    text-underline-offset: 0.18em;
+}
+
+:root[data-af-page='announcements'] :is(#announcementList, .announcementList) > li > .details :is(img, iframe, video) {
+    max-inline-size: 100%;
+}
+
+:root[data-af-page='announcements'] .announcementFilter {
+    margin-block: 0 14px;
+    padding: 10px 14px;
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-raised);
+    color: var(--af-ink);
+}
+
+:root[data-af-page='announcements'] .announcementFilter #searchSelectId {
+    max-inline-size: 100%;
+    min-block-size: 32px;
+    margin-inline-end: 6px;
+}
+
+:root[data-af-page='announcements'] .announcementFilter a.genericButton {
+    border: 1px solid var(--af-material-divider);
+    border-radius: 6px;
+    background: var(--af-surface);
+    color: var(--af-material-link);
+}
+
+:root[data-af-page='announcements'] .announcementFilter a.genericButton:hover {
+    border-color: var(--af-material-accent);
+    background: var(--af-tint);
+}
+
+/* Instructor-authored pages and links out to a resource */
+:root:is([data-af-page='blank'], [data-af-page='external-link']) #containerdiv {
+    box-sizing: border-box;
+    padding: clamp(14px, 2.4vw, 24px);
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+    color: var(--af-ink);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+:root:is([data-af-page='blank'], [data-af-page='external-link']) #containerdiv :is(img, iframe, video) {
+    max-inline-size: 100%;
+}
+
+:root:is([data-af-page='blank'], [data-af-page='external-link']) #containerdiv a[href]:not(.contextMenuLink) {
+    color: var(--af-material-link);
+    text-underline-offset: 0.18em;
+}
+
+:root[data-af-page='external-link'] #containerdiv :is(.receipt, .warningMessage) {
+    border-color: var(--af-material-divider);
+    border-radius: 6px;
+    background: var(--af-raised);
+}
+
+/* Inline file preview with its native link above the viewer */
+:root[data-af-page='file-preview'] #content_listContainer {
+    margin-block: 0 14px;
+    padding: 0;
+    list-style: none;
+}
+
+:root[data-af-page='file-preview'] #content_listContainer > li {
+    box-sizing: border-box;
+    margin-block: 0 8px;
+    padding: 12px 15px;
+    border: 1px solid var(--af-material-divider);
+    border-radius: var(--af-radius);
+    background: var(--af-raised);
+    color: var(--af-ink);
+}
+
+:root[data-af-page='file-preview'] #content_listContainer > li a[href] {
+    color: var(--af-material-link);
+}
+
+:root[data-af-page='file-preview'] :is(embed, object[type='application/pdf']) {
+    box-sizing: border-box;
+    inline-size: 100%;
+    block-size: min(78vh, 1000px);
+    min-block-size: 260px;
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+}
+
+/* The automatic file actions use their existing event handlers. */
+html[data-af-page='content'] :is(#pageTitleDiv, #content_listContainer .item):has(> .pku-art-batch-download-btn) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+html[data-af-page='content'] .pku-art-batch-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 4px 8px;
+    border: 1px solid var(--af-border);
+    border-radius: 6px;
+    background: var(--af-raised);
+    color: var(--af-ink);
+    cursor: pointer;
+}
+
+html[data-af-page='content'] .pku-art-batch-download-btn svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+}

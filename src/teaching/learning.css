@@ -1,0 +1,499 @@
+/* Assignments and their native submission and review forms. */
+html[data-af-page='assignments'] #content_listContainer > li {
+    min-inline-size: 0;
+    margin-block: 0 12px;
+    padding: clamp(12px, 2vw, 20px);
+    border: 1px solid var(--af-border);
+    border-inline-start: 3px solid var(--af-page-accent);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+}
+
+html[data-af-page='assignments'] #content_listContainer > li:hover,
+html[data-af-page='assignments'] #content_listContainer > li:focus-within {
+    border-color: var(--af-page-accent);
+}
+
+html[data-af-page='assignments'] #content_listContainer > li > .details {
+    color: var(--af-muted);
+    overflow-wrap: anywhere;
+}
+
+html[data-af-page='content'] #content_listContainer > li:has(> .item a[href*='/assignment/uploadAssignment' i]) {
+    border-inline-start: 3px solid var(--af-page-accent);
+}
+
+html[data-af-page='assignment-submit'] form[name='uploadAssignmentForm'],
+html[data-af-page='assignment-attempt'] #containerdiv,
+html:is([data-af-page='assignment-submit'], [data-af-page='assignment-attempt']) #inlineGrader {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+    color: var(--af-ink);
+}
+
+html[data-af-page='assignment-submit'] #dataCollectionContainer > div[id^='step'],
+html[data-af-page='assignment-attempt'] #containerdiv > :is(.stepcontent, .columnStep),
+html:is([data-af-page='assignment-submit'], [data-af-page='assignment-attempt']) #inlineGrader .attemptContent .segment {
+    margin-block: 0 12px;
+    padding: clamp(12px, 2vw, 20px);
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-raised);
+}
+
+html[data-af-page='assignment-submit'] #dataCollectionContainer .steptitle,
+html[data-af-page='assignment-attempt'] #containerdiv > :is(.stepcontent, .columnStep) h3 {
+    color: var(--af-ink);
+    background: transparent;
+    text-shadow: none;
+}
+
+html[data-af-page='assignment-submit'] #metadata .metaSection,
+html:is([data-af-page='assignment-submit'], [data-af-page='assignment-attempt']) #inlineGrader .attemptHeader,
+html:is([data-af-page='assignment-submit'], [data-af-page='assignment-attempt']) #inlineReceipt_good {
+    border: 1px solid var(--af-border);
+    border-inline-start: 3px solid var(--af-page-accent);
+    border-radius: 6px;
+    background: var(--af-tint);
+    color: var(--af-ink);
+}
+
+html[data-af-page='assignment-submit'] #metadata :is(.metaField, .metaSubInfo) {
+    color: var(--af-ink);
+}
+
+html[data-af-page='assignment-submit'] form[name='uploadAssignmentForm'] .dropzone {
+    border: 2px dashed var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+}
+
+html[data-af-page='assignment-submit'] form[name='uploadAssignmentForm'] .dropzone:is(.hover, :focus-within) {
+    border-color: var(--af-focus);
+    background: var(--af-tint);
+}
+
+html[data-af-page='assignment-submit'] form[name='uploadAssignmentForm'] :is(#newFile_table, table.mceLayout),
+html[data-af-page='assignment-attempt'] #containerdiv table.attachments {
+    border-color: var(--af-border);
+    background: var(--af-surface);
+    color: var(--af-ink);
+}
+
+html:is([data-af-page='assignment-submit'], [data-af-page='assignment-attempt']) #inlineGrader
+    :is(#gradingPanel, .gradingPanelHeader, .fileTile) {
+    border-color: var(--af-border);
+    background: var(--af-surface);
+    color: var(--af-ink);
+}
+
+/* Grade lists and the inline feedback and detail views. */
+html:is([data-af-page='grades'], [data-af-page='grade-detail']) .filterBarHorizontal,
+html:is([data-af-page='grades'], [data-af-page='grade-detail']) #streamDetailHeaderRight {
+    margin-block-end: 12px;
+    border-color: var(--af-border);
+    background: var(--af-bg);
+    color: var(--af-ink);
+}
+
+html:is([data-af-page='grades'], [data-af-page='grade-detail']) #filterby {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+html:is([data-af-page='grades'], [data-af-page='grade-detail']) #filterby a {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    box-shadow: none;
+    color: var(--af-muted);
+}
+
+html:is([data-af-page='grades'], [data-af-page='grade-detail']) #filterby a:is(.active, [aria-selected='true'], :hover) {
+    background: var(--af-tint);
+    color: var(--af-accent-ink);
+}
+
+html:is([data-af-page='grades'], [data-af-page='grade-detail']) :is(.gradeTableNew, .gradeTable, .gb_feedback) {
+    box-sizing: border-box;
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+    color: var(--af-ink);
+}
+
+html:is([data-af-page='grades'], [data-af-page='grade-detail']) .gradeTableNew .grades_header {
+    border-bottom: 1px solid var(--af-border);
+    border-radius: var(--af-radius) var(--af-radius) 0 0;
+    background: var(--af-raised);
+    color: var(--af-ink);
+}
+
+html:is([data-af-page='grades'], [data-af-page='grade-detail']) #grades_wrapper > div {
+    border-color: var(--af-border);
+    background: var(--af-surface);
+    color: var(--af-ink);
+}
+
+html:is([data-af-page='grades'], [data-af-page='grade-detail']) #grades_wrapper > div + div {
+    border-block-start: 1px solid var(--af-border);
+}
+
+html:is([data-af-page='grades'], [data-af-page='grade-detail']) #grades_wrapper > div:is(.calculatedRow, :hover, :focus-within) {
+    background: var(--af-tint);
+}
+
+html:is([data-af-page='grades'], [data-af-page='grade-detail']) :is(#grades_wrapper .gradable a, .gradeCellGrade) {
+    color: var(--af-accent-ink);
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+html:is([data-af-page='grades'], [data-af-page='grade-detail']) :is(.activity, .pointsPossible, .submissionDate) {
+    color: var(--af-muted);
+}
+
+html:is([data-af-page='grades'], [data-af-page='grade-detail']) :is(.grade-value, .gradeCellGrade, .grade span.grade) {
+    color: var(--af-accent-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+html:is([data-af-page='grades'], [data-af-page='grade-detail']) :is(.tooltip, .lb-wrapper) {
+    border-color: var(--af-border);
+    background: var(--af-surface);
+    color: var(--af-ink);
+}
+
+html[data-af-page='grade-detail'] .gb_feedback {
+    margin-block: 0 12px;
+    padding: 12px 16px;
+    border-inline-start: 3px solid var(--af-page-accent);
+    overflow-wrap: anywhere;
+}
+
+/* My Blackboard streams retain their native filters, settings and detail frame. */
+html[data-af-page='grades'] .stream_pages:has(> iframe.stream_right) {
+    display: grid;
+    grid-template-columns: minmax(14rem, 0.85fr) minmax(0, 2.15fr);
+    align-items: start;
+    gap: clamp(10px, 2vw, 24px);
+}
+
+html[data-af-page='grades'] .stream_pages:has(> iframe.stream_right) > :is(.stream_page_left, iframe.stream_right) {
+    position: relative;
+    inset: auto;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    margin: 0;
+}
+
+html[data-af-page='grades'] .stream_pages > iframe.stream_right {
+    min-block-size: 72dvh;
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+}
+
+html[data-af-page='grades'] .stream_pages:has(> iframe.stream_right) > .stream_settings {
+    grid-column: 1 / -1;
+}
+
+html[data-af-page='grades'] :is(.stream_page_left, .stream_dynamic_filters),
+html[data-af-page='updates'] :is(#streamHeader_alerts, #settingsContainer_alerts, .left_stream_wrapper, .announcementList) {
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+    color: var(--af-ink);
+}
+
+html[data-af-page='grades'] :is(.stream_header, .stream_list_filter),
+html[data-af-page='updates'] :is(#stream_currentFilterText_alerts, .announcementFilter) {
+    border-color: var(--af-border);
+    background: var(--af-raised);
+    color: var(--af-ink);
+    text-shadow: none;
+}
+
+html[data-af-page='grades'] .stream_left > div,
+html[data-af-page='updates'] #left_stream_alerts > div {
+    border-color: var(--af-border);
+    border-block-start: 1px solid var(--af-border);
+    border-inline-start: 3px solid transparent;
+    background: var(--af-surface);
+    color: var(--af-ink);
+}
+
+html[data-af-page='grades'] .stream_left > div.active_stream_item,
+html[data-af-page='updates'] #left_stream_alerts > div.stream_new_entry {
+    border-inline-start-color: var(--af-page-accent);
+    background: var(--af-tint);
+}
+
+html[data-af-page='grades'] .stream_left > div:is(:hover, :focus-within),
+html[data-af-page='updates'] #left_stream_alerts > div:is(:hover, :focus-within) {
+    background: var(--af-raised);
+}
+
+html:is([data-af-page='grades'], [data-af-page='updates']) :is(.stream_context, .title-text) {
+    color: var(--af-ink);
+    text-shadow: none;
+}
+
+html:is([data-af-page='grades'], [data-af-page='updates']) .stream_area_name {
+    color: var(--af-muted);
+}
+
+html[data-af-page='updates'] #streamHeader_alerts a:is(.active, [aria-current], :hover) {
+    background: var(--af-tint);
+    color: var(--af-accent-ink);
+}
+
+html[data-af-page='tool-frame'] :is(#content, #containerdiv):has(> #side_nav):has(> #iframe_wrap) {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 4fr);
+    align-items: start;
+    gap: 14px;
+}
+
+html[data-af-page='tool-frame'] :is(#content, #containerdiv):has(> #side_nav):has(> #iframe_wrap)
+    > :is(#side_nav, #iframe_wrap) {
+    position: relative;
+    inset: auto;
+    inline-size: auto;
+    max-inline-size: none;
+    margin: 0;
+}
+
+html[data-af-page='tool-frame'] #side_nav {
+    box-sizing: border-box;
+    max-inline-size: min(100%, 19rem);
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+}
+
+html[data-af-page='tool-frame'] #mybbListTools li > a {
+    border-radius: 6px;
+    color: var(--af-ink);
+}
+
+html[data-af-page='tool-frame'] #mybbListTools li.active > a,
+html[data-af-page='tool-frame'] #mybbListTools li > a:is(:hover, :focus-visible) {
+    background: var(--af-tint);
+    color: var(--af-accent-ink);
+}
+
+html[data-af-page='tool-frame'] #iframe_wrap {
+    min-inline-size: 0;
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+}
+
+html[data-af-page='tool-frame'] #iframe_wrap > iframe {
+    display: block;
+    inline-size: 100%;
+    min-block-size: 76dvh;
+    border: 0;
+}
+
+/* Inventory tables keep their columns, search, and pagination. */
+html:is([data-af-page='tasks'], [data-af-page='recordings']) #listContainer,
+html[data-af-page='tasks'] #containerdiv > table.inventory,
+html[data-af-page='tasks'] #containerdiv:not(:has(#listContainer, table.inventory)) {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+    color: var(--af-ink);
+}
+
+html:is([data-af-page='tasks'], [data-af-page='recordings']) :is(#listContainer_datatable, #containerdiv > table.inventory)
+    :is(th, .inventoryListHead) {
+    border-color: var(--af-border);
+    background: var(--af-raised);
+    color: var(--af-ink);
+}
+
+html:is([data-af-page='tasks'], [data-af-page='recordings']) :is(#listContainer_databody, table.inventory tbody) > tr > :is(td, th) {
+    padding-block: 9px;
+    border-color: var(--af-border);
+    background: var(--af-surface);
+    color: var(--af-ink);
+}
+
+html:is([data-af-page='tasks'], [data-af-page='recordings'])
+    :is(#listContainer_databody, table.inventory tbody) > tr:is(:hover, :focus-within) > :is(td, th) {
+    background: var(--af-tint);
+}
+
+html[data-af-page='recordings'] :is(.searchbar, #listContainer_nav_batch_bot) {
+    border-color: var(--af-border);
+    border-radius: 6px;
+    background: var(--af-raised);
+    color: var(--af-ink);
+}
+
+html[data-af-page='recordings'] .searchbar {
+    box-sizing: border-box;
+    margin-block-end: 8px;
+    padding: 8px 12px;
+}
+
+html[data-af-page='recordings'] .searchbar :is(input, select, button) {
+    margin-inline-start: 6px;
+}
+
+html[data-af-page='recordings'] #listContainer_databody .table-data-cell-value > a {
+    color: var(--af-accent-ink);
+    font-weight: 650;
+}
+
+/* Calendar's native views, selection and event dialog. */
+html[data-af-page='calendar'] :is(#outer_left_stream_calendar, #outer_left_stream_alerts)
+    :is(#streamHeader_calendar, #calendar_content) {
+    margin-block-start: 0;
+}
+
+html[data-af-page='calendar']
+    :is(#outer_left_stream_calendar, #outer_left_stream_alerts):has(> #streamHeader_calendar):has(> #calendar_content) {
+    display: grid;
+    grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 3.2fr);
+    align-items: start;
+    gap: 14px;
+}
+
+html[data-af-page='calendar']
+    :is(#outer_left_stream_calendar, #outer_left_stream_alerts):has(> #streamHeader_calendar):has(> #calendar_content)
+    > :is(#streamHeader_calendar, #calendar_content) {
+    position: relative;
+    inset: auto;
+    inline-size: auto;
+    margin: 0;
+}
+
+html[data-af-page='calendar'] :is(#streamHeader_calendar, #calendar_content) {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+    color: var(--af-ink);
+}
+
+html[data-af-page='calendar'] :is(#streamHeader_calendar .title-text, #calendar .fc-header-title h2, #datepicker th) {
+    color: var(--af-ink);
+    text-shadow: none;
+}
+
+html[data-af-page='calendar'] #calendarsForm {
+    max-block-size: min(52dvh, 24rem);
+    overflow-y: auto;
+}
+
+html[data-af-page='calendar'] #calendars .calendar-item label {
+    border-color: var(--af-border);
+    color: var(--af-ink);
+}
+
+html[data-af-page='calendar'] :is(#calendar .fc-widget-header, #calendar .fc-widget-content, #calendar .fc-agenda-divider) {
+    border-color: var(--af-border);
+    background: var(--af-surface);
+    color: var(--af-ink);
+}
+
+html[data-af-page='calendar'] :is(#calendar .fc-widget-header, #calendar .fc-agenda-divider-inner) {
+    background: var(--af-raised);
+}
+
+html[data-af-page='calendar'] :is(#calendar .fc-day-number, #datepicker [data-handler='selectDay'] > a) {
+    color: var(--af-ink);
+    font-variant-numeric: tabular-nums;
+}
+
+html[data-af-page='calendar'] :is(#calendar .fc-state-highlight, #calendar .fc-today, #datepicker .ui-state-active,
+    #streamHeader_calendar .cal-nav .active) {
+    background: var(--af-tint);
+    color: var(--af-accent-ink);
+}
+
+html[data-af-page='calendar'] .ui-dialog:has(#eventtitle, #eventdesc, #create-new-event) {
+    box-sizing: border-box;
+    max-inline-size: calc(100vw - 20px);
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+    color: var(--af-ink);
+}
+
+html[data-af-page='calendar'] .ui-dialog:has(#eventtitle, #eventdesc, #create-new-event)
+    :is(.ui-dialog-titlebar, .ui-dialog-buttonpane) {
+    border-color: var(--af-border);
+    background: var(--af-raised);
+    color: var(--af-ink);
+}
+
+/* Recordings use the existing iframe and video player. Only its surrounding UI is styled. */
+html[data-af-page='recording-player'] :is(#content, #containerdiv) iframe {
+    box-sizing: border-box;
+    display: block;
+    inline-size: 100%;
+    min-block-size: 76dvh;
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+}
+
+html[data-af-page='recording-frame'] :is(body, #app) {
+    background: var(--af-bg);
+    color: var(--af-ink);
+}
+
+html[data-af-page='recording-frame'] .course-info__header {
+    box-sizing: border-box;
+    padding: 12px clamp(12px, 2.5vw, 28px);
+    border-block-end: 1px solid var(--af-border);
+    background: var(--af-surface);
+    color: var(--af-ink);
+    overflow-wrap: anywhere;
+}
+
+html[data-af-page='recording-frame'] .course-info__header > span {
+    color: var(--af-ink);
+    font-size: clamp(15px, 2vw, 21px);
+    font-weight: 650;
+}
+
+html[data-af-page='recording-frame'] .course-info__footer {
+    padding: 10px clamp(12px, 2.5vw, 28px);
+    border-block-start: 1px solid var(--af-border);
+    background: var(--af-surface);
+    color: var(--af-muted);
+}
+
+@media (max-width: 700px) {
+    html[data-af-page='grades'] .stream_pages:has(> iframe.stream_right),
+    html[data-af-page='tool-frame'] :is(#content, #containerdiv):has(> #side_nav):has(> #iframe_wrap),
+    html[data-af-page='calendar']
+        :is(#outer_left_stream_calendar, #outer_left_stream_alerts):has(> #streamHeader_calendar):has(> #calendar_content) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    html[data-af-page='grades'] .stream_pages:has(> iframe.stream_right) > .stream_page_left {
+        max-block-size: min(44dvh, 23rem);
+        overflow: auto;
+    }
+
+    html:is([data-af-page='tasks'], [data-af-page='recordings']) #listContainer,
+    html[data-af-page='calendar'] #calendar_content {
+        overflow-x: auto;
+    }
+}

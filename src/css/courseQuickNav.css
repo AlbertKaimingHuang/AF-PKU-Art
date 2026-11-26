@@ -45,14 +45,6 @@
     white-space: nowrap;
 }
 
-.af-course-quick-link::before {
-    content: '';
-    flex: 0 0 8px;
-    height: 7px;
-    background: var(--af-quick-accent);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-}
-
 #globalNavPageNavArea .af-course-quick-link[aria-current],
 #globalNavPageNavArea .af-course-quick-link:hover {
     border-color: var(--af-quick-accent);
