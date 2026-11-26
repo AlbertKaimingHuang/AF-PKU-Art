@@ -11,7 +11,7 @@
 | 位置 | 职责 |
 | --- | --- |
 | `src/teaching/routes.js` | 根据原生 host、path 和查询参数给文档分型。一个文档只有一个 `data-af-page`。 |
-| `src/teaching/main.js`、`header.js`、`theme.js` | AF 入口、独立顶栏和主题。自己的样式由这里加载，沿用此前保存的日夜模式。 |
+| `src/teaching/main.js`、`header.js`、`theme.js` | AF 入口、独立顶栏和主题。自己的样式由这里加载，沿用此前保存的日夜模式。顶栏将原生站点和门户标签收进「站点导航」，沿用原链接和事件。 |
 | `src/teaching/theme.css`、`shell.css` | AF 配色、排版、原生页面框架和交互状态。陌生教学网工具页走 `native-tool`，仍按原生 DOM 交互。 |
 | `src/teaching/portal.css`、`login.css` | 当前/历史学期门户及教学网域名内的登录页。 |
 | `src/teaching/courseMaterials.css`、`courseCommunity.css`、`learning.css` | 课程内容、公告、互动工具、作业成绩、个人工具和录播等页面的独立样式。 |

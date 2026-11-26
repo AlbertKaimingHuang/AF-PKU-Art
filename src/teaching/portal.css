@@ -20,9 +20,8 @@
         var(--c-background);
 }
 
-.locationPane .paneTabs {
-    color: var(--af-muted);
-    background: var(--af-bg);
+#globalNavPageContentArea {
+    margin-block-start: 0;
 }
 
 .containerPortal::after {

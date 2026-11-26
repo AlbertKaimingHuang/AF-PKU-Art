@@ -36,7 +36,7 @@ export default defineConfig({
                         'https://course.pku.edu.cn/webapps/*',
                         'https://onlineroomse.pku.edu.cn/player*',
                     ],
-                    version: '0.4.0',
+                    version: '0.4.1',
                     supportURL: 'https://github.com/AlbertKaimingHuang/AF-PKU-Art',
                 } : {
                     namespace: 'arthals/pku-art',

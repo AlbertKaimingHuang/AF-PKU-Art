@@ -13,19 +13,42 @@
 }
 
 :root[data-af-page] #globalNavPageNavArea {
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 50;
+    position: fixed !important;
+    inset: 0 0 auto !important;
+    z-index: 50 !important;
+    isolation: isolate;
+    overflow: visible !important;
     box-sizing: border-box;
     width: 100%;
-    height: var(--af-toolbar-height);
-    padding: 0;
-    border-bottom: 1px solid var(--af-border);
-    background: var(--af-navbar) var(--af-logo) no-repeat 26px center / auto 30px;
+    height: var(--af-toolbar-height) !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--af-border) !important;
+    background: var(--af-navbar) var(--af-logo) no-repeat var(--af-logo-inset, 26px) center / auto var(--af-logo-height, 30px) !important;
 }
 
-:root[data-af-page] #globalNavPageNavArea .brandingImgWrap {
-    display: none;
+/* Native Blackboard banner layers may have their own stylesheet or inline skin. */
+:root[data-af-page]:has(#globalNavPageNavArea) :is(.brandingImgWrap, #brandingImgWrap) {
+    display: none !important;
+}
+
+:root[data-af-page]:has(#globalNavPageNavArea) :is(#topTabs, .topTabs, .tabWrapper-right):not(#globalNavPageNavArea),
+:root[data-af-page] #globalNavPageNavArea table.bouncer[role='presentation']:not([data-af-site-nav-group]) {
+    z-index: auto !important;
+    pointer-events: none;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+:root[data-af-page]:has(#globalNavPageNavArea) :is(#appTabList, .locationPane .paneTabs):not([data-af-site-nav-group]) {
+    display: none !important;
+}
+
+:root[data-af-page] :is(#quick_links_wrap, .global-nav-bar-wrap, .af-home-link, .af-course-quick-nav, .af-site-menu) {
+    pointer-events: auto;
 }
 
 :root[data-af-page]:has(#globalNavPageNavArea) #globalNavPageContentArea {
@@ -35,24 +58,33 @@
 :root[data-af-page] .af-home-link {
     position: absolute;
     inset: 0 auto 0 8px;
-    z-index: 1;
+    z-index: 2;
     width: 140px;
 }
 
 :root[data-af-page] :is(.global-nav-bar-wrap, .af-theme-slot) {
     position: fixed;
     inset: 0 clamp(12px, 3vw, 48px) auto auto;
-    z-index: 51;
+    z-index: 51 !important;
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: 8px;
     width: max-content;
     height: var(--af-toolbar-height);
+    overflow: visible !important;
     margin: 0;
     padding: 0;
     border: 0;
     background: transparent;
+}
+
+:root[data-af-page] #globalNavPageNavArea :is(.global-nav-bar-wrap, .af-theme-slot) {
+    z-index: 5 !important;
+}
+
+:root[data-af-page]:has(#globalNavPageNavArea) #quick_links_wrap:not(:focus-within) {
+    clip-path: inset(50%);
 }
 
 :root[data-af-page] .global-nav-bar {
@@ -63,7 +95,7 @@
     float: none;
 }
 
-:root[data-af-page] :is(#global-nav-link, .global-nav-bar-wrap a.logout-link, .af-theme-toggle) {
+:root[data-af-page] :is(#global-nav-link, .global-nav-bar-wrap a.logout-link, .af-theme-toggle, .af-site-menu > summary) {
     position: relative;
     box-sizing: border-box;
     display: grid;
@@ -108,12 +140,101 @@
     background-color: var(--af-accent);
 }
 
-:root[data-af-page] :is(#global-nav-link, .global-nav-bar-wrap a.logout-link, .af-theme-toggle):hover {
+:root[data-af-page] :is(#global-nav-link, .global-nav-bar-wrap a.logout-link, .af-theme-toggle, .af-site-menu > summary):hover {
     background-color: var(--af-raised);
 }
 
 :root[data-af-page] .af-theme-toggle {
     font: 22px/1 system-ui, sans-serif;
+}
+
+:root[data-af-page] #globalNavPageNavArea[data-af-site-menu] > .af-course-quick-nav {
+    inset-inline-end: calc(clamp(12px, 3vw, 48px) + 161px);
+}
+
+:root[data-af-page] #globalNavPageNavArea > .af-course-quick-nav {
+    z-index: 3;
+}
+
+:root[data-af-page] .af-site-menu > summary {
+    list-style: none;
+    font: 17px/1 system-ui, sans-serif;
+}
+
+:root[data-af-page] .af-site-menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+:root[data-af-page] .af-site-menu[open] > summary {
+    background: var(--af-raised);
+}
+
+:root[data-af-page] .af-site-menu-panel {
+    position: absolute;
+    inset: calc(100% - 4px) 0 auto auto;
+    z-index: 1;
+    box-sizing: border-box;
+    width: min(272px, calc(100vw - 24px));
+    max-height: calc(100dvh - var(--af-toolbar-height) - 12px);
+    padding: 8px;
+    overflow: auto;
+    border: 1px solid var(--af-border);
+    border-radius: var(--af-radius);
+    background: var(--af-surface);
+    box-shadow: 0 10px 32px rgb(7 14 26 / 35%);
+}
+
+:root[data-af-page] .af-site-menu:not([open]) > .af-site-menu-panel {
+    display: none;
+}
+
+:root[data-af-page] .af-site-menu-panel :is(#appTabList, #paneTabs, [data-af-site-nav-group], table, tbody, tr, td, ul, li) {
+    position: static !important;
+    box-sizing: border-box;
+    display: block !important;
+    float: none !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    list-style: none;
+    background: transparent !important;
+}
+
+:root[data-af-page] .af-site-menu-panel :is(#appTabList, #paneTabs, [data-af-site-nav-group]) + [data-af-site-nav-group] {
+    margin-top: 6px !important;
+    padding-top: 6px !important;
+    border-top: 1px solid var(--af-border) !important;
+}
+
+:root[data-af-page] .af-site-menu-panel :is(#appTabList, #paneTabs, [data-af-site-nav-group]) a[href] {
+    position: static !important;
+    box-sizing: border-box;
+    display: block !important;
+    float: none !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 8px 10px !important;
+    border: 0 !important;
+    border-radius: 6px;
+    background: transparent !important;
+    color: var(--af-ink) !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    text-align: start;
+    text-decoration: none;
+    white-space: normal;
+}
+
+:root[data-af-page] .af-site-menu-panel :is(#appTabList, #paneTabs, [data-af-site-nav-group]) a span {
+    color: inherit !important;
+    line-height: inherit !important;
+}
+
+:root[data-af-page] .af-site-menu-panel :is(#appTabList, #paneTabs, [data-af-site-nav-group]) :is(.active > a, a[aria-current]:not([aria-current='false']), a:hover) {
+    background: var(--af-raised) !important;
 }
 
 :root[data-af-page]:not([data-af-page='portal']) :is(.locationPane, .contentPane, #contentPanel, #content, .contentBox) {
@@ -315,8 +436,8 @@
 
 @media (max-width: 640px) {
     :root[data-af-page] #globalNavPageNavArea {
-        background-position: 12px center;
-        background-size: auto 21px;
+        --af-logo-inset: 12px;
+        --af-logo-height: 21px;
     }
     :root[data-af-page] .af-home-link {
         inset-inline-start: 4px;
