@@ -23,7 +23,7 @@
     gap: 6px;
     box-sizing: border-box;
     min-height: 31px;
-    max-width: clamp(76px, 16vw, 150px);
+    inline-size: max-content;
     margin: 0;
     padding: 0 9px !important;
     border: 1px solid color-mix(in srgb, var(--af-quick-accent) 30%, var(--c-border));
@@ -37,6 +37,9 @@
 }
 
 .af-course-quick-link > span {
+    display: block;
+    flex: 0 0 auto;
+    max-inline-size: clamp(48px, 15vw, 130px);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

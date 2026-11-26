@@ -31,7 +31,7 @@ export default defineConfig({
                     name: 'AF PKUArt · 首页预览',
                     description: '融入 AF Calendar 美术设计的北大教学网。',
                     match: ['https://course.pku.edu.cn/webapps', 'https://course.pku.edu.cn/webapps/*'],
-                    version: '0.3.0',
+                    version: '0.3.1',
                     supportURL: 'https://github.com/AlbertKaimingHuang/AF-PKU-Art',
                 } : {
                     namespace: 'arthals/pku-art',

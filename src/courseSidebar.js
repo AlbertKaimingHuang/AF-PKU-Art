@@ -6,9 +6,17 @@ const menuSelector = [
 
 const priorityByLabel = new Map([
     ['课程作业', 0],
+    ['作业', 0],
+    ['assignments', 0],
     ['教学内容', 1],
+    ['课程内容', 1],
+    ['coursecontent', 1],
     ['课堂实录', 2],
+    ['课堂录播', 2],
+    ['课程录播', 2],
     ['个人成绩', 3],
+    ['我的成绩', 3],
+    ['mygrades', 3],
 ]);
 
 const priorityClass = 'af-pkuart-course-menu-priority';
@@ -16,7 +24,7 @@ const priorityClass = 'af-pkuart-course-menu-priority';
 function priorityFor(link) {
     const labels = [link.textContent, link.getAttribute('aria-label'), link.title, link.querySelector('span[title]')?.title];
     for (const label of labels) {
-        const priority = priorityByLabel.get(label?.replace(/[\s\u200b-\u200d\ufeff]/gu, ''));
+        const priority = priorityByLabel.get(label?.normalize('NFKC').replace(/[\s\p{Cf}]/gu, '').toLowerCase());
         if (priority !== undefined) {
             return priority;
         }
@@ -32,16 +40,17 @@ function prioritizeCourseMenu(sidebar) {
 
     const prioritized = [];
     for (const item of menu.children) {
-        const link = item.matches('li') && item.querySelector(':scope > a');
-        if (!link) {
-            continue;
+        if (!item.matches('li')) continue;
+        let priority;
+        for (const link of item.querySelectorAll('a')) {
+            if (link.closest('li') !== item) continue;
+            const unavailable = link.closest('[hidden], [aria-hidden="true"], [aria-disabled="true"], [disabled]');
+            const candidate = link.hasAttribute('href') && !unavailable ? priorityFor(link) : undefined;
+            const promote = priority === undefined && candidate !== undefined;
+            link.classList.toggle(priorityClass, promote);
+            if (promote) priority = candidate;
         }
-
-        const priority = link.hasAttribute('href') ? priorityFor(link) : undefined;
-        link.classList.toggle(priorityClass, priority !== undefined);
-        if (priority !== undefined) {
-            prioritized.push({ item, priority });
-        }
+        if (priority !== undefined) prioritized.push({ item, priority });
     }
 
     prioritized.sort((first, second) => first.priority - second.priority);
@@ -88,7 +97,7 @@ export function initializeCourseSidebar() {
         if (sidebar) {
             menuObserver.observe(sidebar, {
                 attributes: true,
-                attributeFilter: ['aria-label', 'href', 'title'],
+                attributeFilter: ['aria-label', 'href', 'title', 'hidden', 'aria-hidden', 'aria-disabled', 'disabled'],
                 characterData: true,
                 childList: true,
                 subtree: true,

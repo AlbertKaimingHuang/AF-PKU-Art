@@ -10,14 +10,16 @@ const courseDefaults = new Map([
     ['数据结构与算法', { alias: 'DSA', color: '#76a9f4' }],
 ]);
 
-const defaultNames = new Map([
-    ...Array.from(courseDefaults, ([name]) => [name, name]),
-    ...Array.from(courseDefaults, ([name, { alias }]) => [alias, name]).filter(([alias]) => alias),
+const namesByAlias = new Map([
     ['计算机视觉导论', '计算机视觉'],
     ['马克思主义基本原理概论', '马克思主义基本原理'],
     ['人工智能中的数学', 'AI中的数学'],
     ['人工智能中的编程', 'AI中的编程'],
 ]);
+for (const [name, { alias }] of courseDefaults) {
+    if (alias) namesByAlias.set(alias, name);
+}
+
 const fallback = { alias: '', color: '#80a9e9' };
 const membershipKey = 'af-pkuart.current-courses.v1';
 const profileKey = (id) => `af-pkuart.course-profile.v1.${id}`;
@@ -28,7 +30,7 @@ const idPattern = /^[a-z\d_-]{1,80}$/i;
 const wrappedIdPattern = /^PkId\{\s*key\s*=\s*(_\d+_\d+)(?=\s*[,}])/i;
 
 function displayCourseTitle(text) {
-    return text.trim()
+    return text.replace(/\p{Cf}/gu, '').trim()
         .replace(/^[\w.*•()（）-]+\s*[:：]\s*/, '')
         .replace(/\s*[(（]\d{2,4}\s*[-–—]\s*\d{2,4}学年第\s*\d+\s*学期[^)）]*[)）]\s*$/, '')
         .trim();
@@ -38,7 +40,14 @@ function normalizedName(text) {
     const name = displayCourseTitle(text.normalize('NFKC'))
         .replace(/(?:\s*\([^()]*\)\s*)+$/, '')
         .replace(/\s/g, '');
-    return defaultNames.get(name) ?? (/^(?:体育.*)?羽毛球(?:初级|中级|高级)?$/.test(name) ? '羽毛球' : '');
+    if (courseDefaults.has(name)) return name;
+    return namesByAlias.get(name.toUpperCase()) ?? (/^(?:体育.*)?羽毛球(?:初级|中级|高级)?$/.test(name) ? '羽毛球' : '');
+}
+
+function catalogDefault(entry) {
+    if (typeof entry === 'string') return entry;
+    const title = typeof entry?.title === 'string' ? normalizedName(entry.title) : '';
+    return title || entry?.defaultName;
 }
 
 function courseId(value) {
@@ -63,9 +72,22 @@ function readStorage(key) {
     }
 }
 
-function readProfile(id, defaultName) {
+function readProfile(id, defaultName, previousEntry) {
     const saved = readStorage(profileKey(id));
     const base = courseDefaults.get(defaultName) ?? fallback;
+    const inheritedOldFallback = saved?.version === undefined && saved?.pinned === true &&
+        saved.alias === fallback.alias && saved.color === fallback.color &&
+        previousEntry?.defaultName === '' && courseDefaults.has(defaultName);
+    if (inheritedOldFallback) {
+        // The older pin action saved the failed lookup's defaults as if they were edits.
+        try {
+            saveProfile(id, defaultName, { ...base, pinned: true });
+        } catch {
+            // Still show the recovered profile if storage is unavailable.
+        }
+        return { ...base, pinned: true };
+    }
+
     return {
         alias: typeof saved?.alias === 'string' ? saved.alias : base.alias,
         color: typeof saved?.color === 'string' && colorPattern.test(saved.color) ? saved.color : base.color,
@@ -75,10 +97,15 @@ function readProfile(id, defaultName) {
 
 function saveProfile(id, defaultName, profile) {
     const base = courseDefaults.get(defaultName) ?? fallback;
-    if (profile.alias === base.alias && profile.color === base.color && !profile.pinned) {
-        localStorage.removeItem(profileKey(id));
+    const overrides = {};
+    if (profile.alias !== base.alias) overrides.alias = profile.alias;
+    if (profile.color !== base.color) overrides.color = profile.color;
+    if (profile.pinned) overrides.pinned = true;
+
+    if (Object.keys(overrides).length) {
+        localStorage.setItem(profileKey(id), JSON.stringify({ version: 2, ...overrides }));
     } else {
-        localStorage.setItem(profileKey(id), JSON.stringify(profile));
+        localStorage.removeItem(profileKey(id));
     }
 }
 
@@ -88,7 +115,7 @@ function renderPinnedCourses(catalog, activeId) {
     const courses = [];
     for (const [id, entry] of Object.entries(catalog ?? {})) {
         if (typeof entry?.title !== 'string' || typeof entry?.href !== 'string') continue;
-        const profile = readProfile(id, entry.defaultName);
+        const profile = readProfile(id, catalogDefault(entry), entry);
         if (!profile.pinned) continue;
 
         try {
@@ -222,6 +249,7 @@ function enhancePortal() {
 
         const links = module?.querySelectorAll('li a[href]') ?? [];
         const active = new Map();
+        const previousCatalog = readStorage(membershipKey);
         const currentLinks = new Map();
         const rows = new Set();
         const lists = new Set();
@@ -320,7 +348,7 @@ function enhancePortal() {
             if (!record.title.hidden && record.title.textContent !== name) {
                 record.title.textContent = name;
             }
-            const profile = readProfile(id, record.defaultName);
+            const profile = readProfile(id, record.defaultName, previousCatalog?.[id]);
             active.set(id, { defaultName: record.defaultName, title: name, href });
             record.row.style.setProperty('--af-course-color', profile.color);
             record.edit.setAttribute('aria-label', `编辑${name}的简称和颜色`);
@@ -354,6 +382,21 @@ function enhancePortal() {
     watchPage(refresh);
 }
 
+function showCourseAlias(container, className, alias) {
+    if (!container) return;
+    let label = container.querySelector(`.${className}`);
+    if (!alias) {
+        label?.remove();
+        return;
+    }
+    if (!label) {
+        label = document.createElement('span');
+        label.className = className;
+        container.prepend(label);
+    }
+    if (label.textContent !== alias) label.textContent = alias;
+}
+
 function enhanceCoursePage() {
     const root = document.documentElement;
     const urlId = getCourseId(new URL(location.href));
@@ -371,29 +414,19 @@ function enhanceCoursePage() {
         renderPinnedCourses(active, id);
         const enrolled = id && active && Object.hasOwn(active, id);
         root.classList.toggle('af-course-profile', Boolean(enrolled));
-        if (!enrolled) {
+        const entry = enrolled ? active[id] : null;
+        const profile = enrolled ? readProfile(id, catalogDefault(entry), entry) : null;
+        if (profile) {
+            root.style.setProperty('--af-course-color', profile.color);
+        } else {
             root.style.removeProperty('--af-course-color');
-            document.querySelector('.af-course-badge')?.remove();
-            return;
         }
 
-        const entry = active[id];
-        const profile = readProfile(id, typeof entry === 'string' ? entry : entry?.defaultName);
-        root.style.setProperty('--af-course-color', profile.color);
-        const title = document.querySelector('#breadcrumbs .coursePath');
-        let badge = title?.querySelector('.af-course-badge');
-        if (!profile.alias) {
-            badge?.remove();
-        } else if (title) {
-            if (!badge) {
-                badge = document.createElement('span');
-                badge.className = 'af-course-badge';
-                title.prepend(badge);
-            }
-            if (badge.textContent !== profile.alias) {
-                badge.textContent = profile.alias;
-            }
-        }
+        const breadcrumbs = document.querySelector('#breadcrumbs .coursePath');
+        const heading = document.querySelector('#courseMenuPalette_paletteTitleHeading h3');
+        const sidebarTitle = heading?.querySelector('a, button') ?? heading;
+        showCourseAlias(breadcrumbs, 'af-course-badge', profile?.alias);
+        showCourseAlias(sidebarTitle, 'af-course-sidebar-alias', profile?.alias);
     });
 }
 
